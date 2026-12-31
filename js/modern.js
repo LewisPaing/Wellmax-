@@ -18,7 +18,7 @@ if(toggle&&nav&&!toggle.dataset.navBound){
 }
 if(nav&&!nav.querySelector('[data-home-link]')){
   const home=document.createElement('a');
-  home.href='index.html';
+  home.href='/';
   home.textContent='Home';
   home.dataset.homeLink='';
   const path=location.pathname.replace(/\/+$/,'');
