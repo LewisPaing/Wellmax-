@@ -14,6 +14,7 @@ const mobileMenu = document.querySelector('.mobile-menu');
 const dashboardNav = document.querySelector('.dashboard-nav');
 const config = window.WELLMAX_SUPABASE;
 const supabaseClient = window.WELLMAX_SUPABASE_CLIENT || null;
+let dashboardAccessGranted = false;
 
 function setMessage(element, message, isError = false) {
   if (!element) return;
@@ -113,7 +114,7 @@ loginForm?.addEventListener('submit', async event => {
   const button = loginForm.querySelector('[type="submit"]');
   button.disabled = true;
   setMessage(loginMessage, 'Checking your secure access…');
-  const { error } = await supabaseClient.auth.signInWithPassword({
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
     email: loginForm.email.value.trim(), password: loginForm.password.value
   });
   if (error) {
@@ -121,14 +122,20 @@ loginForm?.addEventListener('submit', async event => {
     button.disabled = false;
     return;
   }
-  const { data: profile } = await supabaseClient.from('profiles').select('approved').maybeSingle();
-  if (!profile?.approved) {
+  if (!data?.user?.id) {
+    await supabaseClient.auth.signOut();
+    setMessage(loginMessage, 'Unable to verify your account. Please sign in again.', true);
+    button.disabled = false;
+    return;
+  }
+  const { data: profile, error: profileError } = await supabaseClient.from('profiles').select('role,approved').eq('id', data.user.id).maybeSingle();
+  if (profileError || profile?.approved !== true) {
     await supabaseClient.auth.signOut();
     setMessage(loginMessage, 'Your account is waiting for WellMax approval. We will enable access after reviewing your registration.', true);
     button.disabled = false;
     return;
   }
-  location.href = 'dashboard.html';
+  location.href = profile.role === 'admin' ? 'admin.html' : 'dashboard.html';
 });
 
 forgotPassword?.addEventListener('click', async () => {
@@ -263,18 +270,20 @@ async function protectDashboard() {
   if (!supabaseClient) return location.replace('index.html');
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (!session) return location.replace('index.html');
-  const [profileResult, projectsResult, filesResult, approvalsResult, commentsResult] = await Promise.all([
-    supabaseClient.from('profiles').select('full_name,role,approved').eq('id', session.user.id).maybeSingle(),
-    supabaseClient.from('projects').select('id,title,description,status,progress,due_at,updated_at').order('updated_at', { ascending: false }),
-    supabaseClient.from('project_files').select('id,name,storage_path,mime_type,size_bytes,created_at').order('created_at', { ascending: false }),
-    supabaseClient.from('approvals').select('id,title,status,created_at').eq('status', 'pending').order('created_at', { ascending: false }),
-    supabaseClient.from('comments').select('id,body,created_at').order('created_at', { ascending: false })
-  ]);
-  const profile = profileResult.data;
-  if (!profile?.approved) {
+  const { data: profile, error: profileError } = await supabaseClient.from('profiles').select('full_name,role,approved').eq('id', session.user.id).maybeSingle();
+  if (profileError || profile?.approved !== true) {
     await supabaseClient.auth.signOut();
     return location.replace('index.html?pending=1');
   }
+  if (profile.role === 'admin') return location.replace('admin.html');
+  dashboardAccessGranted = true;
+  const [projectsResult, filesResult, approvalsResult, commentsResult, requestsResult] = await Promise.all([
+    supabaseClient.from('projects').select('id,title,description,status,progress,due_at,updated_at').order('updated_at', { ascending: false }),
+    supabaseClient.from('project_files').select('id,name,storage_path,mime_type,size_bytes,created_at').order('created_at', { ascending: false }),
+    supabaseClient.from('approvals').select('id,title,status,created_at').eq('status', 'pending').order('created_at', { ascending: false }),
+    supabaseClient.from('comments').select('id,body,created_at').order('created_at', { ascending: false }),
+    supabaseClient.from('service_requests').select('id,title,service_type,status,created_at').order('created_at', { ascending: false })
+  ]);
   const projects = projectsResult.data || [];
   const files = filesResult.data || [];
   const approvals = approvalsResult.data || [];
@@ -292,7 +301,7 @@ async function protectDashboard() {
   document.querySelector('#file-count').textContent = files.length;
   const deadlines = projects.map(p => p.due_at).filter(Boolean).map(value => new Date(value)).filter(date => date >= new Date()).sort((a, b) => a - b);
   document.querySelector('#next-deadline').textContent = deadlines[0] ? deadlines[0].toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : 'None';
-  const { data: requests } = await supabaseClient.from('service_requests').select('id,title,service_type,status,created_at').order('created_at', { ascending: false });
+  const requests = requestsResult.data;
   renderProjects(projects); renderApprovals(approvals); renderFiles(files); renderActivity(comments); renderRequests(requests || []);
   document.querySelector('.dashboard-main').setAttribute('aria-busy', 'false');
 }
@@ -302,6 +311,7 @@ document.querySelector('#close-request')?.addEventListener('click', () => reques
 requestDialog?.addEventListener('click', event => { if (event.target === requestDialog) requestDialog.close(); });
 requestForm?.addEventListener('submit', async event => {
   event.preventDefault();
+  if (!dashboardAccessGranted) return;
   const { data: { user } } = await supabaseClient.auth.getUser();
   const { data: membership } = await supabaseClient.from('client_members').select('client_id').eq('user_id', user.id).maybeSingle();
   if (!membership) return setMessage(requestMessage, 'Your account is not assigned to a client workspace yet.', true);
@@ -321,6 +331,7 @@ requestForm?.addEventListener('submit', async event => {
 });
 
 signOut?.addEventListener('click', async () => {
+  dashboardAccessGranted = false;
   if (supabaseClient) await supabaseClient.auth.signOut();
   location.href = 'index.html';
 });

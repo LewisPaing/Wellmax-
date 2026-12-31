@@ -87,6 +87,8 @@
   async function load() {
     const { data: { user } } = await db.auth.getUser();
     if (!user) return;
+    const { data: profile, error: profileError } = await db.from('profiles').select('role,approved').eq('id', user.id).maybeSingle();
+    if (profileError || profile?.approved !== true || profile.role !== 'admin') return;
     adminId = user.id;
     const [clientsResult, messagesResult] = await Promise.all([
       db.from('clients').select('*').order('created_at', { ascending: false }),
