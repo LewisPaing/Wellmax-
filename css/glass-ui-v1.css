@@ -497,3 +497,20 @@ html[data-theme="light"] .services {
 @media(max-width:900px) and (prefers-reduced-transparency:reduce){
   html[data-theme] body:has(>.site-header)>.site-header nav{background:var(--glass-surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
 }
+
+/* Final narrow-screen fit, verified against rendered device-size pages. */
+@media(max-width:900px) {
+  html[data-theme] body:has(>.site-header)>.site-header nav,
+  html[data-theme] body:has(>.site-header)>.site-header.scrolled nav {transition:opacity .16s ease!important;}
+  body:has(input:focus,textarea:focus) .preference-dock {visibility:hidden;pointer-events:none;}
+}
+@media(max-width:760px) {
+  .page-hero :is(.metric-chip,.message-bubble) {display:none!important;}
+  .page-hero :is(.metric-panel,.message-card) {transform:none!important;border-radius:22px;}
+  body.glass-standalone main {width:calc(100% - 28px);max-width:calc(100% - 28px);min-width:0;overflow-wrap:anywhere;}
+  body.glass-standalone main :is(a,p,li) {overflow-wrap:anywhere;}
+  .language-select {min-width:94px;padding-left:29px;padding-right:23px;}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){
+  html[data-theme] body:has(>.site-header)>.site-header nav {transition:none!important;}
+}

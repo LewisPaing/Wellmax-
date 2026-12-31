@@ -52,10 +52,13 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
      if(isPhone&&data.hasToggle){
       const toggle=p.locator('.menu-toggle'), nav=p.locator('#site-nav');
       await toggle.click({timeout:4000});
-      await p.waitForFunction(()=>document.querySelector('#site-nav')?.classList.contains('open'),{timeout:3000});
+      await p.waitForFunction(()=>{const nav=document.querySelector('#site-nav');return nav?.classList.contains('open')&&getComputedStyle(nav).visibility==='visible'&&Number(getComputedStyle(nav).opacity)>.95;},null,{timeout:4000});
       const menu=await nav.evaluate(el=>{const r=el.getBoundingClientRect(),cs=getComputedStyle(el);return {height:r.height,width:r.width,top:r.top,bottom:r.bottom,visibility:cs.visibility,links:[...el.querySelectorAll('a')].map(a=>a.getBoundingClientRect().height),scroll:el.scrollHeight,client:el.clientHeight};});
       if(menu.height<120||menu.width<200||menu.visibility!=='visible'||menu.bottom>v.height+2)fail(page,v.width,'Menu not usable '+JSON.stringify(menu));
       if(menu.links.some(h=>h<43))fail(page,v.width,'Navigation touch target below 44px');
+      const hit=await nav.evaluate(el=>{const a=el.querySelector('a'),r=a.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('a')===a;});
+      if(!hit)fail(page,v.width,'First menu item is obscured');
+      if(v.width===390&&!v.scheme&&page==='index.html'){const image=await p.screenshot({type:'jpeg',quality:45});console.log('UI-PREVIEW menu.html',image.toString('base64'));}
       await p.keyboard.press('Escape');
       if(await toggle.getAttribute('aria-expanded')!=='false')fail(page,v.width,'Escape did not close menu');
       if(await p.locator('body').evaluate(e=>e.classList.contains('menu-open')))fail(page,v.width,'Scroll lock not released');
