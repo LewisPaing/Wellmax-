@@ -74,6 +74,20 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
       await p.keyboard.press('Escape');
       if(await button.getAttribute('aria-expanded')!=='false')fail(page,v.width,'Portal menu does not close');
      }
+     // Verify the actual computed section spacing and aligned gutters, not only overflow.
+     const spacing=await p.evaluate(()=>{
+      const sectors=[...document.querySelectorAll('main :is(.statement,.services,.work,.process,.insights,.values,.brief-section,.case-story,.contact,.case-next,.story-dimensional)')].filter(e=>e.getBoundingClientRect().height>0);
+      const pads=sectors.map(e=>{const c=getComputedStyle(e);return {name:e.className,top:parseFloat(c.paddingBlockStart),bottom:parseFloat(c.paddingBlockEnd),left:parseFloat(c.paddingInlineStart),right:parseFloat(c.paddingInlineEnd)};});
+      const groups=[...document.querySelectorAll('main :is(.logo-showcase,.poster-showcase,.social-showcase)')].map(e=>{const c=getComputedStyle(e);return {name:e.className,margin:parseFloat(c.marginBlockStart),padding:parseFloat(c.paddingBlockStart)};});
+      return {pads,groups};
+     });
+     for(const sector of spacing.pads){
+      const low=v.width<=600?35:v.width<=900?39:55,max=v.width<=600?49:v.width<=900?57:81;
+      if(sector.top<low||sector.top>max||sector.bottom<low||sector.bottom>max)fail(page,v.width,'Section padding out of scale '+JSON.stringify(sector));
+      if(Math.abs(sector.left-sector.right)>1)fail(page,v.width,'Unbalanced section gutters '+JSON.stringify(sector));
+     }
+     for(const group of spacing.groups){if(group.margin<20||group.margin>45||group.padding<20||group.padding>45)fail(page,v.width,'Portfolio spacing out of scale '+JSON.stringify(group));}
+     if(['index.html','about.html','service.html','blogs.html','contact.html'].includes(page))console.log('SPACING',v.width,page,JSON.stringify(spacing));
      if(page==='service.html'&&await p.locator('.service-detail-link').count()!==6)fail(page,v.width,'Missing real service links');
      console.log('PASS-CHECK',v.width,page,JSON.stringify(data));
      // A few small public screenshots in job logs only, avoiding charged artifact storage.

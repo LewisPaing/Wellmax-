@@ -302,3 +302,20 @@ html[data-theme="dark"] .request-row .status.approval{color:#506e00;background:#
  .portal-login-page .login-card{padding:clamp(18px,5vw,24px)!important;}
  .primary-button,.panel-heading button,.chat-form button{min-height:46px;}
 }
+
+/* Compact, aligned spacing for portal sections and panels. */
+:root{--wm-portal-gutter:clamp(20px,3.5vw,42px);--wm-portal-gap:clamp(16px,2vw,24px);--wm-portal-panel:clamp(20px,2.4vw,30px);}
+.dashboard-main{width:100%;max-width:1440px;padding:clamp(30px,4vw,48px) var(--wm-portal-gutter) 88px;}
+.admin-main{padding-inline:var(--wm-portal-gutter);padding-top:clamp(26px,3.5vw,42px);}
+.welcome-row,.admin-topbar{margin-bottom:var(--wm-portal-gap);gap:var(--wm-portal-gap);}
+.metric-grid,.dashboard-grid,.metrics,.split-panel{gap:var(--wm-portal-gap);}
+.metric-grid,.dashboard-grid{margin-bottom:var(--wm-portal-gap);}
+.admin-panel,.requests-panel{margin-top:var(--wm-portal-gap);}
+.dashboard-main .panel,.admin-panel{padding:var(--wm-portal-panel);}
+.panel-heading{margin-bottom:var(--wm-portal-gap);}
+@media(max-width:620px){
+  :root{--wm-portal-gutter:clamp(14px,4.5vw,20px);--wm-portal-gap:14px;--wm-portal-panel:18px;}
+  .dashboard-main{padding-top:24px;}
+  .admin-main{padding-top:22px;}
+  .dashboard-main .metric-grid{gap:12px;}
+}
