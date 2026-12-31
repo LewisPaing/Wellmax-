@@ -1,10 +1,11 @@
-const CACHE_NAME = "wellmax-shell-v4";
+const CACHE_NAME = "wellmax-shell-v5";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/offline.html",
   "/manifest.webmanifest",
   "/css/pwa-install.css?v=20261231-1",
+  "/css/glass-ui-v1.css?v=20261231-1",
   "/js/pwa-install.js?v=20260824-3",
   "/images/app-icon-192.png",
   "/images/app-icon-512.png"
