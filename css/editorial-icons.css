@@ -1,0 +1,28 @@
+/* Cohesive, flat editorial icon system for the About and Services cards. */
+.professional-symbol{
+  width:54px;height:54px;flex:0 0 54px;
+  display:grid;place-items:center;
+  border:1px solid var(--glass-border);
+  border-radius:16px;background:#8350da0c;
+  color:var(--glass-accent-strong);
+}
+.professional-symbol svg{display:block;width:29px;height:29px;overflow:visible;}
+.value-grid article,.dark-process .process-grid article{
+  min-height:0;display:flex;flex-direction:column;align-items:flex-start;gap:18px;
+}
+.value-grid article .professional-symbol,.dark-process .process-grid article .professional-symbol{margin:0;}
+.value-grid article h3,.dark-process .process-grid article h3{
+  margin:0!important;font-size:clamp(25px,2.2vw,32px);line-height:1.14;
+}
+.value-grid article p,.dark-process .process-grid article p{margin:0!important;line-height:1.6;}
+.dark-process .professional-symbol{
+  background:#a97ef51a;color:#d2baff;border-color:#b699ed4d;
+}
+html[data-theme="dark"] .value-grid .professional-symbol{
+  background:#a97ef51a;color:#d2baff;border-color:#b699ed4d;
+}
+@media(max-width:600px){
+  .professional-symbol{width:48px;height:48px;flex-basis:48px;border-radius:14px;}
+  .professional-symbol svg{width:26px;height:26px;}
+  .value-grid article,.dark-process .process-grid article{gap:14px;}
+}
