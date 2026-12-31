@@ -1,0 +1,196 @@
+/* Portal surfaces share the public site's glass tokens and violet accent.
+   This file changes presentation only; account, permissions, and data flows are untouched. */
+:root {
+  color-scheme:light;
+  --ink:var(--glass-text);
+  --muted:var(--glass-muted);
+  --purple:var(--glass-accent);
+  --line:var(--glass-border);
+  --surface:var(--glass-surface);
+  --soft:#f6f0fc;
+  --paper:#f6f0fc;
+  --white:var(--glass-surface);
+  --radius:var(--glass-radius);
+}
+html[data-theme="dark"] { color-scheme:dark; --paper:#140c20; --soft:#140c20; }
+body:not(.portal-login-page), .dashboard-page {
+  color:var(--glass-text);
+  background:radial-gradient(ellipse at 5% 0,#e8d8ff75,transparent 43%),
+             radial-gradient(ellipse at 95% 12%,#dfedff80,transparent 40%),#f6f0fc;
+}
+html[data-theme="dark"] body:not(.portal-login-page),
+html[data-theme="dark"] .dashboard-page {
+  background:radial-gradient(ellipse at 6% 0,#41256570,transparent 45%),
+             radial-gradient(ellipse at 95% 15%,#241e4f80,transparent 38%),#130d1c;
+}
+.dashboard-header {
+  background:#faf7ffee;
+  border-bottom:1px solid var(--glass-border);
+  box-shadow:0 8px 28px #39205f12;
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);
+  backdrop-filter:blur(18px) saturate(1.25);
+}
+html[data-theme="dark"] .dashboard-header { background:#1b1228ee; }
+html[data-theme="dark"] :is(.dashboard-header .portal-logo,.admin-brand) img { filter:brightness(1.45); }
+.dashboard-nav a, .admin-sidebar nav a {
+  border-radius:999px;
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  font-weight:700;
+}
+.dashboard-nav a { color:var(--glass-muted); }
+.dashboard-nav a:is(.active,:hover) {
+  color:var(--glass-accent-strong);
+  background:#e9dcff;
+  box-shadow:inset 0 1px 0 #fff8;
+}
+html[data-theme="dark"] .dashboard-nav a:is(.active,:hover) { background:#4a2c71; box-shadow:var(--glass-edge); }
+:is(.metric-grid article,.metrics article,.panel:not(.action-panel),.admin-panel,.admin-card,.login-card) {
+  background:var(--glass-panel);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-elevation);
+  border-radius:var(--glass-radius);
+  color:var(--glass-text);
+  min-width:0;
+}
+.metric-grid p, .metric-grid small, .metrics small, .account small,
+.welcome-row p, .admin-card p, .activity-panel small, .admin-user small {
+  color:var(--glass-muted);
+}
+.metric-grid strong,.metrics strong { font-variant-numeric:tabular-nums; letter-spacing:-.045em; }
+.metric-icon { border-radius:16px; flex-shrink:0; }
+.dashboard-main,.admin-main { max-width:1600px; }
+.panel-heading { gap:12px; flex-wrap:wrap; }
+.welcome-row h1,.admin-topbar h1,.login-card h2 { letter-spacing:-.05em; }
+.primary-button,.panel-heading button,.chat-form button,.admin-card-actions button {
+  min-height:44px;
+  border-radius:999px;
+  color:#fff;
+  background:linear-gradient(145deg,#8250db,#5224a0);
+  border:1px solid #ffffff38;
+  box-shadow:0 8px 24px #50229d24,inset 0 1px 0 #fff4;
+}
+.primary-button:disabled { opacity:.55; cursor:not-allowed; }
+.primary-button:hover:not(:disabled) { background:linear-gradient(145deg,#7541d3,#492087); }
+.text-button { min-height:44px; color:var(--glass-accent-strong); }
+.dialog-close { min-width:44px; min-height:44px; border-radius:999px; }
+.portal-login-page .login-panel {
+  background:radial-gradient(ellipse at 12% 8%,#e2d0ff90,transparent 44%),#f6f0fc;
+}
+html[data-theme="dark"] .portal-login-page .login-panel {
+  background:radial-gradient(ellipse at 8% 10%,#4e286b90,transparent 44%),#140d20;
+}
+.portal-login-page .login-card {
+  background:var(--glass-panel); color:var(--glass-text);
+  border:1px solid var(--glass-border);
+  box-shadow:0 25px 75px #39205f22,var(--glass-edge);
+  border-radius:32px;
+  backdrop-filter:none;
+}
+.portal-login-page .login-card label,.portal-login-page .login-card h2 { color:var(--glass-text); }
+.portal-login-page .support-note,.portal-login-page .back-link,.login-card .muted { color:var(--glass-muted); }
+.portal-login-page .auth-tabs {
+  background:#e9e0f4;
+  border:1px solid var(--glass-border);
+  border-radius:999px; padding:4px;
+}
+.portal-login-page .auth-tab { min-height:44px; border-radius:999px; color:#625371; }
+.portal-login-page .auth-tab.active { color:#5425a1; background:#fff; box-shadow:0 4px 12px #41236218; }
+html[data-theme="dark"] .portal-login-page .auth-tabs { background:#231832; }
+html[data-theme="dark"] .portal-login-page .auth-tab {color:var(--glass-muted);}
+html[data-theme="dark"] .portal-login-page .auth-tab.active { color:#f3eaff; background:#56347c; }
+.portal-login-page .login-card input:is([type="email"],[type="text"],[type="password"]),
+#request-form :is(input,select,textarea), .chat-form textarea {
+  min-height:46px; border:1px solid var(--glass-border); border-radius:15px;
+  background:var(--glass-surface); color:var(--glass-text);
+  box-shadow:var(--glass-edge);
+}
+.portal-login-page .login-card input::placeholder,#request-form :is(input,textarea)::placeholder,.chat-form textarea::placeholder {
+  color:var(--glass-muted); opacity:1;
+}
+:is(.action-panel,.editor-card,.admin-sidebar) {
+  background:radial-gradient(circle at 92% 0,#703ec5aa,transparent 52%),linear-gradient(145deg,#291641,#130d20);
+  border:1px solid #9e70e544;
+  color:#f7f0ff;
+}
+.editor-card { border-radius:24px; }
+.editor-card .eyebrow,.action-panel .eyebrow { color:#d3bbff; }
+.editor-card button { background:#f6eeff;color:#38165f; border-radius:999px; min-height:44px; }
+.editor-card :is(input,select,textarea) { color:#fff; background:#ffffff12; border-radius:13px; min-height:44px; }
+.editor-card option { color:#241331; background:#fff; }
+#request-dialog { background:var(--glass-panel); color:var(--glass-text); border:1px solid var(--glass-border); border-radius:28px; box-shadow:var(--glass-elevation); }
+#request-dialog::backdrop { background:#140c23a3; -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px); }
+#request-form label { color:var(--glass-text); }
+:is(.chat-thread,.chat-form,.file-grid button,.dynamic-list .loading-state,.dynamic-list .empty-state,.conversation-list) {
+  color:var(--glass-text);
+  background:var(--glass-surface);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-edge);
+  border-radius:19px;
+}
+.chat-empty,.chat-status { color:var(--glass-muted); }
+.chat-bubble { color:var(--glass-text); background:var(--glass-panel); border:1px solid var(--glass-border); box-shadow:var(--glass-elevation); }
+.chat-message.mine .chat-bubble { background:linear-gradient(145deg,#7950ca,#5225a4); color:white; }
+html[data-theme="dark"] :is(.dynamic-list,.admin-card,.table-wrap) :is(small,p,td) { color:var(--glass-muted); }
+html[data-theme="dark"] :is(.dynamic-list,.admin-card,.table-wrap) :is(h3,strong,th) { color:var(--glass-text); }
+html[data-theme="dark"] :is(.admin-panel,.panel) :is(.project-item,.request-item,.file-item,.activity-item) {
+  background:var(--glass-surface); color:var(--glass-text); border-color:var(--glass-border);
+}
+table { min-width:560px; }
+.table-wrap { border-radius:15px; }
+.admin-main { padding-bottom:100px; }
+.dashboard-main { padding-bottom:100px; }
+.preference-dock {
+  position:fixed; z-index:1001; right:max(18px,env(safe-area-inset-right)); bottom:max(18px,env(safe-area-inset-bottom));
+  display:flex; align-items:center; padding:4px;
+  background:var(--glass-panel); border:1px solid var(--glass-border); box-shadow:var(--glass-elevation);
+  -webkit-backdrop-filter:blur(15px); backdrop-filter:blur(15px);
+}
+.theme-toggle { width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--glass-accent);
+  background:var(--glass-surface);border:1px solid var(--glass-border);box-shadow:var(--glass-edge); }
+.theme-toggle__icon { grid-area:1/1;width:24px;height:24px; }
+.theme-toggle__icon svg { width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+.theme-toggle__moon,html[data-theme="dark"] .theme-toggle__sun { display:none; }
+html[data-theme="dark"] .theme-toggle__moon { display:block; }
+@media (max-width:980px) {
+  .dashboard-nav { background:var(--glass-panel); border:1px solid var(--glass-border); box-shadow:var(--glass-elevation); border-radius:22px; }
+  html[data-theme="dark"] .mobile-menu { color:#e3ceff; background:#2b1a40; border-color:#4f386e; }
+  .metric-grid article,.metrics article { padding:20px; }
+}
+@media (max-width:600px) {
+  .dashboard-main,.admin-main { padding-inline:16px; }
+  .dashboard-grid,.lower-grid,.split-panel,.form-grid,.chat-layout { min-width:0; }
+  .panel,.admin-panel { padding:18px; }
+  .chat-thread { height:min(56vh,420px); padding:14px; }
+  .chat-bubble { max-width:90%; }
+  .portal-login-page .login-card { padding:25px 20px; border-radius:24px; }
+  .portal-login-page .login-panel { padding-bottom:92px; }
+  .preference-dock { right:max(12px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .dashboard-header,.preference-dock,#request-dialog::backdrop { backdrop-filter:none; -webkit-backdrop-filter:none; }
+}
+
+/* Account lists are generated dynamically; keep them readable after data loads. */
+:is(.project-row,.request-row,.action-item,.conversation-button) {
+  border-color:var(--glass-border);
+  border-radius:15px;
+}
+html[data-theme="dark"] :is(.project-row,.request-row,.conversation-button) {
+  background:var(--glass-surface);
+  color:var(--glass-text);
+}
+html[data-theme="dark"] :is(.project-info,.request-row,.conversation-button,.file-grid button) :is(p,small,span) {
+  color:var(--glass-muted);
+}
+html[data-theme="dark"] .conversation-button.active { background:#4b2c6d;color:#f7eaff; }
+html[data-theme="dark"] .file-grid button { color:var(--glass-text); }
+html[data-theme="dark"] .admin-user { color:var(--glass-text); }
+html[data-theme="dark"] .action-panel .action-item { color:#fff; }
+html[data-theme="dark"] .mobile-menu::before,
+html[data-theme="dark"] .mobile-menu::after,
+html[data-theme="dark"] .mobile-menu span { background:currentColor; }
+@media(max-width:980px) {
+  .dashboard-nav.open { overflow-y:auto; max-height:min(420px,calc(100dvh - 100px)); }
+}
