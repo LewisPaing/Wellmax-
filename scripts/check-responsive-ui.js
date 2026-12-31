@@ -34,6 +34,7 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
     return route.continue();
    });
    const p=await context.newPage();
+   p.on('pageerror',error=>console.log('PAGE-ERROR',error.message));
    for(const page of pages){
     try{
      await p.goto(base+page,{waitUntil:'domcontentloaded'});
@@ -73,6 +74,35 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
       if(!menu||menu.height<135||menu.x<0||menu.x+menu.width>v.width+2)fail(page,v.width,'Portal menu not visible '+JSON.stringify(menu));
       await p.keyboard.press('Escape');
       if(await button.getAttribute('aria-expanded')!=='false')fail(page,v.width,'Portal menu does not close');
+     }
+     if(page==='index.html'){
+      const gallery=p.locator('.compact-poster-gallery'),next=p.locator('.poster-gallery-next'),prev=p.locator('.poster-gallery-prev');
+      await p.locator('#campaign-posters').scrollIntoViewIfNeeded();
+      await gallery.scrollIntoViewIfNeeded();
+      await p.waitForFunction(()=>document.querySelector('.compact-poster-gallery .poster-mockup')?.getAttribute('aria-label')?.startsWith('View '),null,{timeout:6000});
+      await p.waitForTimeout(350);
+      const initial=await gallery.evaluate(el=>{
+       const r=el.getBoundingClientRect();
+       const cards=[...el.querySelectorAll('.poster-mockup')].map(card=>{const c=getComputedStyle(card),b=card.getBoundingClientRect(),img=card.querySelector('img');return {opacity:c.opacity,position:c.position,left:b.left,right:b.right,height:b.height,fit:getComputedStyle(img).objectFit};});
+       return {count:cards.length,height:r.height,width:r.width,visible:cards.filter(c=>c.left>=r.left-2&&c.right<=r.right+2).length,allBright:cards.every(c=>c.opacity==='1'&&c.position==='relative'&&c.fit==='contain'),maxCard:Math.max(...cards.map(c=>c.height))};
+      });
+      const expected=v.width<=600?2:v.width<=900?3:4;
+      if(initial.count!==7||initial.visible!==expected||!initial.allBright||initial.height>initial.maxCard+36)fail(page,v.width,'Poster gallery layout '+JSON.stringify(initial));
+      if(!await prev.isDisabled())fail(page,v.width,'Previous should be disabled at start');
+      await next.click({timeout:3000});
+      await p.waitForFunction(()=>document.querySelector('.compact-poster-gallery').scrollLeft>30,null,{timeout:4000});
+      await p.waitForTimeout(400);
+      if(await prev.isDisabled())fail(page,v.width,'Poster next arrow failed');
+      await prev.click({timeout:3000});
+      await p.waitForFunction(()=>document.querySelector('.compact-poster-gallery').scrollLeft<3,null,{timeout:4000});
+      await gallery.locator('.poster-mockup').first().click({timeout:3000});
+      const dialog=p.locator('#poster-lightbox');
+      if(!await dialog.isVisible())fail(page,v.width,'Poster preview did not open');
+      await p.keyboard.press('Escape');
+      if(await dialog.isVisible())fail(page,v.width,'Poster preview did not close');
+      if(v.width===1440||v.width===390&&!v.scheme){const preview=await gallery.screenshot({type:'jpeg',quality:60});console.log('GALLERY-PREVIEW',v.width,preview.toString('base64'));}
+      console.log('GALLERY-CHECK',v.width,JSON.stringify(initial));
+      await p.evaluate(()=>window.scrollTo(0,0));
      }
      // Verify the actual computed section spacing and aligned gutters, not only overflow.
      const spacing=await p.evaluate(()=>{
