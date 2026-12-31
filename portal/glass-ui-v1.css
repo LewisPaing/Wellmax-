@@ -287,3 +287,18 @@ html[data-theme="dark"] .request-row .status.approval{color:#506e00;background:#
  .dashboard-main .metric-grid article p{font-size:11px;line-height:1.35;}
  .dashboard-main .metric-grid strong{font-size:1.65rem;}
 }
+
+/* Balanced dashboard/card spacing across laptop and handheld screens. */
+@media(min-width:981px){
+ .dashboard-main,.admin-main{max-width:1440px;}
+ .portal-login-page .login-card{width:min(100%,450px);padding:36px;}
+ .portal-login-page .brand-copy h1{font-size:clamp(3.2rem,5.1vw,5.8rem);line-height:.98;}
+}
+@media(max-width:620px){
+ .dashboard-main,.admin-main{padding-inline:clamp(14px,4.5vw,22px);}
+ .dashboard-main .panel,.admin-panel{padding:clamp(16px,4.8vw,22px);}
+ .welcome-row,.admin-topbar{gap:16px;}
+ .portal-login-page .brand-copy h1{font-size:clamp(30px,9.5vw,42px)!important;}
+ .portal-login-page .login-card{padding:clamp(18px,5vw,24px)!important;}
+ .primary-button,.panel-heading button,.chat-form button{min-height:46px;}
+}

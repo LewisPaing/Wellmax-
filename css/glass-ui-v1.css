@@ -514,3 +514,67 @@ html[data-theme="light"] .services {
 @media(max-width:900px) and (prefers-reduced-motion:reduce){
   html[data-theme] body:has(>.site-header)>.site-header nav {transition:none!important;}
 }
+
+/* Balanced visual scale: harmonized content measure, type, media and controls.
+   Preserve artwork proportions, generous touch targets, and existing palette. */
+:root {--wm-content-max:1240px;--wm-section-rhythm:clamp(72px,7.2vw,106px);}
+.button:not(.secondary) {min-height:48px;gap:18px;padding:12px 20px;}
+.button.light-button,.button.dark {min-height:48px;}
+.glass-standalone main h1{font-size:clamp(38px,5.5vw,66px);line-height:1.04;}
+.install-copy h1{font-size:clamp(44px,6.5vw,90px);line-height:1.02;max-width:940px;}
+.install-copy .intro{max-width:64ch;}
+@media(min-width:901px){
+ :root{--max:var(--wm-content-max);}
+ .section-pad{padding-inline:max(32px,calc((100% - var(--wm-content-max))/2));}
+ .site-header,.site-header.scrolled{padding-inline:max(24px,calc((100% - var(--wm-content-max))/2))!important;}
+ .hero{min-height:clamp(640px,82vh,820px);padding-top:clamp(100px,11vh,132px);column-gap:clamp(34px,5vw,68px);}
+ .hero h1{font-size:clamp(52px,6.4vw,96px);line-height:1;margin:22px 0 26px;letter-spacing:-.055em;}
+ .hero-intro{font-size:clamp(17px,1.4vw,21px);max-width:58ch;}
+ .hero-art{min-height:clamp(420px,41vw,550px);}
+ .page-hero{min-height:clamp(580px,76vh,760px)!important;padding-top:clamp(100px,11vh,132px);padding-bottom:48px;gap:clamp(36px,5.6vw,74px);}
+ .page-copy h1{font-size:clamp(50px,6.5vw,94px);line-height:1;letter-spacing:-.055em;margin:22px 0 28px;}
+ .page-hero .scene-3d{height:clamp(380px,37vw,510px);min-height:0!important;}
+ .statement h2,.section-head h2,.process>h2,.case-next h2{font-size:clamp(38px,4.5vw,66px);line-height:1.06;}
+ :is(.statement,.services,.work,.process,.insights,.values,.brief-section,.case-story,.contact){padding-block:var(--wm-section-rhythm);}
+ .service-list article{padding-block:24px;gap:20px;}
+ .article-hero,.case-hero{padding-top:128px;padding-bottom:54px;}
+ .article-hero>p,.case-hero>p{margin-top:46px;}
+ .article-hero h1{font-size:clamp(43px,5.6vw,84px);line-height:1.05;letter-spacing:-.05em;margin-bottom:36px;}
+ .case-hero h1{font-size:clamp(52px,7vw,110px);line-height:1.01;letter-spacing:-.055em;margin-bottom:38px;}
+ .article-lead p,.case-lead p{max-width:62ch;}
+ .article-visual,.case-image{max-width:var(--wm-content-max);width:calc(100% - 64px);margin-inline:auto;overflow:hidden;}
+ .article-visual{height:clamp(350px,56vh,620px);}
+ .article-visual img{height:100%;object-fit:cover;transform:none;}
+ .case-image{max-height:680px;}
+ .case-image img{max-height:680px;object-fit:contain;}
+ .legacy-article-page .page{max-width:min(92vw,900px);}
+ .legacy-article-page .layout_padding{padding-top:62px;}
+ .install-copy{padding:clamp(32px,5vw,58px);}
+}
+@media(min-width:901px) and (max-width:1100px){
+ .hero h1,.page-copy h1{font-size:clamp(47px,6vw,68px);}
+ .hero-art{min-height:420px;}
+ .page-hero .scene-3d{height:390px;}
+}
+@media(max-width:900px){
+ .hero h1,.page-copy h1,.insights-hero h1,.article-hero h1,.case-hero h1{
+   font-size:clamp(36px,7.8vw,60px)!important;line-height:1.05!important;letter-spacing:-.048em!important;
+ }
+ .section-head h2,.statement h2,.process>h2,.case-next h2{font-size:clamp(30px,6.7vw,48px);line-height:1.1;}
+ :is(.statement,.services,.work,.process,.insights,.values,.brief-section,.case-story,.contact){padding-block:clamp(46px,8vw,74px)!important;}
+ .button:not(.secondary){min-height:48px;gap:14px;padding:12px 18px;}
+ .hero-actions .button{min-height:48px!important;}
+ .hero-art{max-width:540px;margin-inline:auto;}
+ .install-copy h1{font-size:clamp(34px,8vw,58px);}
+}
+@media(max-width:600px){
+ .hero h1,.page-copy h1,.insights-hero h1,.article-hero h1,.case-hero h1{
+  font-size:clamp(34px,10.4vw,46px)!important;line-height:1.05!important;
+ }
+ .hero-art{height:clamp(210px,63vw,300px)!important;}
+ .page-hero .scene-3d{height:clamp(220px,64vw,320px)!important;}
+ .hero-intro,.page-copy>p:not(.eyebrow){font-size:16px!important;line-height:1.65;}
+ .section-head{margin-bottom:30px!important;}
+ .glass-standalone main h1{font-size:clamp(32px,9vw,46px);}
+ .install-copy h1{font-size:clamp(33px,9.4vw,48px);}
+}
