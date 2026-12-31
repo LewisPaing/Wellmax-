@@ -225,3 +225,8 @@ html[data-theme] .theme-toggle {width:44px;height:44px;box-shadow:none;}
     transition:none!important;animation:none!important;transform:none!important;
   }
 }
+
+/* Do not let generic dark text overwrite status pills. */
+html[data-theme="dark"] .request-row .status.review{color:#5730a2;background:#eee5ff;}
+html[data-theme="dark"] .request-row .status.working{color:#a24720;background:#ffe8dc;}
+html[data-theme="dark"] .request-row .status.approval{color:#506e00;background:#eaf7c6;}
