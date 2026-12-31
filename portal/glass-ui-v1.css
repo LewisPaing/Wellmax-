@@ -203,3 +203,25 @@ html[data-theme="dark"] .portal-login-page .login-card>.eyebrow { color:var(--gl
   .dashboard-header { padding-block:10px;gap:28px; }
   .dashboard-header .dashboard-nav a { min-height:36px;font-size:.82rem;padding:8px 13px; }
 }
+
+/* Shared quiet, high-contrast controls throughout the client workspace. */
+.primary-button,.portal-login-page .primary-button,
+.panel-heading button,.chat-form button,.admin-card-actions button {
+  background:var(--control-accent)!important;color:#fff!important;
+  border:1px solid transparent!important;box-shadow:var(--control-elevation)!important;
+  font-weight:650!important;text-shadow:none!important;
+}
+.primary-button:hover:not(:disabled),.portal-login-page .primary-button:hover:not(:disabled),
+.panel-heading button:hover:not(:disabled),.chat-form button:hover:not(:disabled),.admin-card-actions button:hover:not(:disabled) {
+  background:var(--control-accent-hover)!important;transform:none!important;box-shadow:var(--control-elevation)!important;
+}
+.primary-button:active:not(:disabled),.portal-login-page .primary-button:active:not(:disabled) { transform:scale(.99)!important; }
+.portal-login-page .auth-tab.active { box-shadow:0 1px 4px #39195815; }
+html[data-theme] .preference-dock {box-shadow:var(--control-elevation);}
+html[data-theme] .theme-toggle {width:44px;height:44px;box-shadow:none;}
+
+@media(prefers-reduced-motion:reduce) {
+  .primary-button,.portal-login-page .primary-button,.panel-heading button,.chat-form button,.admin-card-actions button {
+    transition:none!important;animation:none!important;transform:none!important;
+  }
+}

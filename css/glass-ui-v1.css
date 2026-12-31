@@ -255,3 +255,74 @@ html[data-theme="dark"] .hero .circle-copy { color:#241331; }
 }
 body.sub_page .custom_nav2 .custom_nav-container { padding:4px 8px!important; }
 body.sub_page .custom_nav2 .nav-link { min-height:44px;padding:10px 15px!important;font-size:13px; }
+
+/* Premium iOS-inspired controls: quiet materials, one accent, no beveled glare. */
+:root {
+  --control-accent:#6835bc;
+  --control-accent-hover:#592ca5;
+  --control-elevation:0 3px 9px #32174e1a;
+  --control-fill:#f6effb;
+}
+html[data-theme="dark"] {
+  --control-accent:#8650d8;
+  --control-accent-hover:#7540c3;
+  --control-elevation:0 3px 12px #09050f40;
+  --control-fill:#2e203e;
+}
+.button::before,.nav-cta::before { display:none!important; }
+.button,.nav-cta,.pwa-install-launcher,.install-main-button {
+  font-weight:650;letter-spacing:0;
+  text-shadow:none!important;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+.button.primary,.install-main-button,.pwa-install-launcher,
+html[data-theme] .site-header nav .nav-cta,
+html[data-theme] .site-header.scrolled nav .nav-cta {
+  background:var(--control-accent)!important;color:#fff!important;border:1px solid transparent!important;
+  box-shadow:var(--control-elevation)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.button.primary:hover,.install-main-button:hover,.pwa-install-launcher:hover,
+html[data-theme] .site-header nav .nav-cta:hover,
+html[data-theme] .site-header.scrolled nav .nav-cta:hover {
+  background:var(--control-accent-hover)!important;
+  box-shadow:var(--control-elevation)!important;transform:none!important;
+}
+.button.dark { background:#241331!important;color:#fff!important;border:1px solid #ffffff15!important;box-shadow:var(--control-elevation)!important; }
+.button.light-button { background:#f8f2fd!important;color:#28153f!important;border:1px solid #e7daef!important;box-shadow:0 2px 8px #150b281a!important; }
+.button.secondary { box-shadow:none!important; }
+.button:hover,.nav-cta:hover { transform:none!important; }
+.button:active,.nav-cta:active,.pwa-install-launcher:active,.theme-toggle:active {
+  transform:scale(.98)!important;box-shadow:none!important;
+}
+.site-header nav::before,.preference-dock::before { opacity:.18!important; }
+html[data-theme] .site-header nav>a:not(.nav-cta):is(:hover,.active),
+html[data-theme] .site-header.scrolled nav>a:not(.nav-cta):is(:hover,.active) {
+  text-shadow:none!important;
+}
+.pwa-install-launcher { gap:8px;padding:7px 13px 7px 8px;min-height:44px; }
+.pwa-install-launcher img { width:30px;height:30px;border-radius:8px;box-shadow:none!important; }
+html[data-theme] .preference-dock { background:var(--glass-panel);border:1px solid var(--glass-border);box-shadow:var(--control-elevation); }
+html[data-theme] .theme-toggle { width:44px;height:44px;background:var(--glass-surface);color:var(--glass-accent);border:1px solid var(--glass-border);box-shadow:none; }
+html[data-theme] .theme-toggle:hover { background:var(--control-fill);transform:none;box-shadow:none; }
+.language-select { height:44px;font-size:13px;font-weight:650; }
+@media(max-width:900px) {
+  html[data-theme] .site-header .menu-toggle,html[data-theme] .site-header.scrolled .menu-toggle {
+    background:var(--glass-panel)!important;border-color:var(--glass-border)!important;
+    box-shadow:var(--control-elevation)!important;flex-basis:44px!important;
+  }
+  html[data-theme] .site-header nav>a:not(.nav-cta),html[data-theme] .site-header.scrolled nav>a:not(.nav-cta) {
+    background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;
+  }
+  html[data-theme] .site-header nav>a:not(.nav-cta):is(:hover,.active),
+  html[data-theme] .site-header.scrolled nav>a:not(.nav-cta):is(:hover,.active) {
+    background:var(--control-fill)!important;color:var(--glass-accent-strong)!important;
+    box-shadow:none!important;border-color:var(--glass-border)!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .button,.nav-cta,.pwa-install-launcher,.install-main-button,.theme-toggle {
+    transition:none!important;animation:none!important;transform:none!important;
+  }
+}
