@@ -27,27 +27,29 @@
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
 
-      const user = data.user;
+      const user = data?.user;
+      if (!user?.id) {
+        await client.auth.signOut();
+        throw new Error('Unable to verify your account. Please sign in again.');
+      }
       const { data: profile, error: profileError } = await client
         .from('profiles')
         .select('role,approved,full_name')
         .eq('id', user.id)
         .single();
 
-      if (profileError) throw profileError;
-
-      if (profile.role === 'admin') {
-        location.href = 'admin.html';
-        return;
+      if (profileError) {
+        await client.auth.signOut();
+        throw profileError;
       }
 
-      if (!profile.approved) {
+      if (profile?.approved !== true) {
         await client.auth.signOut();
         show('Your account is waiting for WellMax approval.', true);
         return;
       }
 
-      location.href = 'dashboard.html';
+      location.href = profile.role === 'admin' ? 'admin.html' : 'dashboard.html';
     } catch (error) {
       const text = error?.message === 'Invalid login credentials'
         ? 'The email or password is incorrect.'

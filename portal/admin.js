@@ -6,6 +6,7 @@
 
   const $ = selector => document.querySelector(selector);
   const message = $('#admin-message');
+  let adminAccessGranted = false;
   let profiles = [];
   let clients = [];
   let projects = [];
@@ -31,11 +32,12 @@
     if (!session) return location.replace('index.html');
 
     const { data: profile, error } = await client.from('profiles').select('full_name,role,approved').eq('id', session.user.id).single();
-    if (error || profile?.role !== 'admin') {
+    if (error || profile?.role !== 'admin' || profile.approved !== true) {
       await client.auth.signOut();
       return location.replace('index.html');
     }
 
+    adminAccessGranted = true;
     const name = profile.full_name || 'WellMax Admin';
     $('#admin-name').textContent = name;
     $('#admin-avatar').textContent = name.split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
@@ -43,6 +45,7 @@
   }
 
   async function loadData() {
+    if (!adminAccessGranted) return;
     show('Refreshing admin workspace…');
     const results = await Promise.all([
       client.from('profiles').select('*').order('created_at', { ascending: false }),
@@ -125,7 +128,7 @@
     approvals.forEach(item => {
       const card = document.createElement('article');
       card.className = 'admin-card';
-      card.innerHTML = `<div><strong>${escapeHtml(item.title || 'Approval item')}</strong><p>${escapeHtml(label(item.status))} · ${escapeHtml(date(item.created_at))}</p></div><div class="admin-card-actions">${item.status === 'pending' ? `<button class="row-action" data-approval-id="${escapeHtml(item.id)}" data-status="approved">Approve</button><button class="row-action" data-approval-id="${escapeHtml(item.id)}" data-status="rejected">Reject</button>` : ''}</div>`;
+      card.innerHTML = `<div><strong>${escapeHtml(item.title || 'Approval item')}</strong><p>${escapeHtml(label(item.status))} · ${escapeHtml(date(item.created_at))}</p></div><div class="admin-card-actions">${item.status === 'pending' ? `<button class="row-action" data-approval-id="${escapeHtml(item.id)}" data-status="approved">Approve</button><button class="row-action" data-approval-id="${escapeHtml(item.id)}" data-status="changes_requested">Request changes</button>` : ''}</div>`;
       list.append(card);
     });
   }
@@ -138,7 +141,7 @@
     requests.forEach(item => {
       const card = document.createElement('article');
       card.className = 'admin-card';
-      card.innerHTML = `<div><strong>${escapeHtml(item.title || 'Client request')}</strong><p>${escapeHtml(item.service_type || 'General')} · ${escapeHtml(label(item.status))} · ${escapeHtml(date(item.created_at))}</p></div><div class="admin-card-actions"><button class="row-action" data-request-id="${escapeHtml(item.id)}" data-status="in_progress">Start</button><button class="row-action" data-request-id="${escapeHtml(item.id)}" data-status="completed">Complete</button></div>`;
+      card.innerHTML = `<div><strong>${escapeHtml(item.title || 'Client request')}</strong><p>${escapeHtml(item.service_type || 'General')} · ${escapeHtml(label(item.status))} · ${escapeHtml(date(item.created_at))}</p></div><div class="admin-card-actions"><button class="row-action" data-request-id="${escapeHtml(item.id)}" data-status="in_progress">Start</button><button class="row-action" data-request-id="${escapeHtml(item.id)}" data-status="closed">Close</button></div>`;
       list.append(card);
     });
   }
@@ -155,6 +158,7 @@
   }
 
   document.addEventListener('click', async event => {
+    if (!adminAccessGranted) return;
     const button = event.target.closest('button');
     if (!button) return;
 
@@ -216,6 +220,7 @@
 
   $('#project-form')?.addEventListener('submit', async event => {
     event.preventDefault();
+    if (!adminAccessGranted) return;
     const form = event.currentTarget;
     const payload = {
       client_id: form.clientId.value,
@@ -235,6 +240,7 @@
 
   $('#refresh-admin')?.addEventListener('click', loadData);
   $('#admin-sign-out')?.addEventListener('click', async () => {
+    adminAccessGranted = false;
     await client.auth.signOut();
     location.href = 'index.html';
   });

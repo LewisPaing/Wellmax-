@@ -49,6 +49,8 @@
   async function start() {
     const { data: { user } } = await db.auth.getUser();
     if (!user) return;
+    const { data: profile, error: profileError } = await db.from('profiles').select('role,approved').eq('id', user.id).maybeSingle();
+    if (profileError || profile?.approved !== true || profile.role === 'admin') return;
     userId = user.id;
     const { data: membership, error } = await db.from('client_members').select('client_id').eq('user_id', user.id).maybeSingle();
     if (error || !membership) return setStatus('Your account is not connected to a client workspace.', true);
