@@ -194,3 +194,6 @@ html[data-theme="dark"] .mobile-menu span { background:currentColor; }
 @media(max-width:980px) {
   .dashboard-nav.open { overflow-y:auto; max-height:min(420px,calc(100dvh - 100px)); }
 }
+
+html[data-theme="dark"] .portal-login-page .login-card>.eyebrow { color:var(--glass-accent-strong); }
+.portal-login-page .portal-logo img { filter:brightness(1.35) drop-shadow(0 10px 24px #753de933); }

@@ -215,3 +215,7 @@ body.glass-standalone main h1 { overflow-wrap:anywhere; }
 :is(body.sub_page,body.glass-standalone) .theme-toggle__moon,
 html[data-theme="dark"] :is(body.sub_page,body.glass-standalone) .theme-toggle__sun { display:none; }
 html[data-theme="dark"] :is(body.sub_page,body.glass-standalone) .theme-toggle__moon { display:block; }
+
+/* Fine-tuned contrast after reviewing the live interface. */
+.hero .float-card { color:#241331; }
+html[data-theme="dark"] .hero .circle-copy { color:#241331; }
