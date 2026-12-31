@@ -1,0 +1,40 @@
+/* Public international enquiry contacts. Country labels are separate from dialable digits. */
+.regional-phone-links {
+  display: grid;
+  gap: .55rem;
+  margin-top: 1rem;
+  min-width: 0;
+}
+.regional-phone-links .regional-phone-link {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .65rem;
+  font-weight: 700;
+  line-height: 1.45;
+  min-width: 0;
+}
+.regional-phone-link .phone-region, .regional-phone-link .phone-digits {
+  display: inline !important;
+  margin: 0 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  color: inherit !important;
+  font-size: inherit !important;
+}
+.regional-phone-link .phone-region { font-weight: 600; }
+.phone-digits { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.regional-inline-phone { display: inline; text-decoration: underline; text-underline-offset: .15em; }
+.regional-inline-phone .phone-region { font-weight: 600; }
+.regional-inline-phone .phone-region::after { content: ": "; }
+.regional-inline-phone .phone-digits { display: inline-block; }
+.regional-legacy-phone-links {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin: 15px 0;
+}
+.regional-legacy-phone-links > img { flex: 0 0 auto; margin-top: .25rem; }
+.regional-legacy-phone-links .regional-phone-links { margin: 0; flex: 1 1 auto; }
+.info_section .info_link-box .regional-legacy-phone-links .regional-phone-link { margin: 0; }
+.regional-phone-link:hover .phone-digits, .regional-phone-link:focus-visible .phone-digits { text-decoration: underline; text-underline-offset: .15em; }
