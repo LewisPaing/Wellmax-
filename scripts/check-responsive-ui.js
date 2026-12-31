@@ -126,6 +126,13 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
      for(const group of spacing.groups){if(group.margin<20||group.margin>45||group.padding<20||group.padding>45)fail(page,v.width,'Portfolio spacing out of scale '+JSON.stringify(group));}
      if(['index.html','about.html','service.html','blogs.html','contact.html'].includes(page))console.log('SPACING',v.width,page,JSON.stringify(spacing));
      if(page==='service.html'&&await p.locator('.service-detail-link').count()!==6)fail(page,v.width,'Missing real service links');
+     if(page==='about.html'||page==='service.html'){
+      const symbols=p.locator('.professional-symbol');
+      if(await symbols.count()!==4||await symbols.locator('svg').count()!==4)fail(page,v.width,'Missing professional vector icons');
+      if(page==='about.html'&&await p.locator('.image-break').count())fail(page,v.width,'Decorative empty banner still present');
+      if(v.width===1440){const cardGroup=p.locator(page==='about.html'?'.value-grid':'.dark-process .process-grid');await cardGroup.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await p.waitForTimeout(400);const preview=await cardGroup.screenshot({type:'jpeg',quality:55});console.log('ICON-PREVIEW',page,preview.toString('base64'));}
+     }
+
      console.log('PASS-CHECK',v.width,page,JSON.stringify(data));
      // A few small public screenshots in job logs only, avoiding charged artifact storage.
      if(v.width===390&&!v.scheme&&['index.html','service.html','contact.html','blog1.html','portal/index.html','portal/dashboard.html','portal/admin.html'].includes(page)){
