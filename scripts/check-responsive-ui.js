@@ -34,6 +34,7 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
     return route.continue();
    });
    const p=await context.newPage();
+   p.on('pageerror',error=>console.log('PAGE-ERROR',error.message));
    for(const page of pages){
     try{
      await p.goto(base+page,{waitUntil:'domcontentloaded'});
@@ -76,8 +77,10 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
      }
      if(page==='index.html'){
       const gallery=p.locator('.compact-poster-gallery'),next=p.locator('.poster-gallery-next'),prev=p.locator('.poster-gallery-prev');
+      await p.locator('#campaign-posters').scrollIntoViewIfNeeded();
       await gallery.scrollIntoViewIfNeeded();
       await p.waitForFunction(()=>document.querySelector('.compact-poster-gallery .poster-mockup')?.getAttribute('aria-label')?.startsWith('View '),null,{timeout:6000});
+      await p.waitForTimeout(350);
       const initial=await gallery.evaluate(el=>{
        const r=el.getBoundingClientRect();
        const cards=[...el.querySelectorAll('.poster-mockup')].map(card=>{const c=getComputedStyle(card),b=card.getBoundingClientRect(),img=card.querySelector('img');return {opacity:c.opacity,position:c.position,left:b.left,right:b.right,height:b.height,fit:getComputedStyle(img).objectFit};});
