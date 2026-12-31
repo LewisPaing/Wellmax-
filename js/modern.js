@@ -1,5 +1,19 @@
 const toggle=document.querySelector('.menu-toggle');
 const nav=document.querySelector('#site-nav');
+if(toggle&&nav&&!toggle.dataset.navBound){
+  toggle.dataset.navBound='true';
+  const setOpen=open=>{
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    nav.classList.toggle('open',open);
+    document.body.classList.toggle('menu-open',open);
+  };
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  nav.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false);});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
+  const desktop=window.matchMedia('(min-width:901px)');
+  desktop.addEventListener?.('change',event=>{if(event.matches)setOpen(false);});
+}
 if(nav&&!nav.querySelector('[data-home-link]')){
   const home=document.createElement('a');
   home.href='index.html';
@@ -104,8 +118,11 @@ if(!reduceMotion){
 }
 
 if(document.body.querySelector('.service-page')){
-  const serviceLinks=['brand-strategy','graphic-packaging','social-media','paid-media','website-design','copy-content'];
-  document.querySelectorAll('.service-page .service-list article').forEach((item,i)=>{item.tabIndex=0;item.setAttribute('role','link');item.addEventListener('click',()=>location.href=`insight-.html`);item.addEventListener('keydown',e=>{if(e.key==='Enter')location.href=`insight-.html`;});});
+  document.querySelectorAll('.service-page .service-list article').forEach(item=>{
+    const link=item.querySelector('.service-detail-link');
+    if(!link)return;
+    item.addEventListener('click',event=>{if(!event.target.closest('a'))location.assign(link.href);});
+  });
 }
 
 const posterLightbox=document.querySelector('#poster-lightbox');

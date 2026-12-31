@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="stylesheet" href="css/home-performance-v1.css?v=20260822-4">
   <script src="/js/site-metrics.js?v=20260822-2" defer></script>
-<link rel="stylesheet" href="css/theme-toggle.css?v=20261231-1"><link rel="stylesheet" href="css/pwa-install.css?v=20261231-1"><script src="js/theme-toggle.js?v=20260824-4"></script><script src="js/language-switcher.js?v=20261231-1"></script><script src="js/pwa-install.js?v=20260824-3" defer></script><link rel="stylesheet" href="css/glass-ui-v1.css?v=20261231-4">
+<link rel="stylesheet" href="css/theme-toggle.css?v=20261231-1"><link rel="stylesheet" href="css/pwa-install.css?v=20261231-1"><script src="js/theme-toggle.js?v=20260824-4"></script><script src="js/language-switcher.js?v=20261231-1"></script><script src="js/pwa-install.js?v=20260824-3" defer></script><link rel="stylesheet" href="css/glass-ui-v1.css?v=20261231-5">
 </head>
 <body>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://wellmaxagency.com/#business","name":"WellMax Advertising and Media","url":"https://wellmaxagency.com/","logo":"https://wellmaxagency.com/images/wellmax-brand.png","image":"https://wellmaxagency.com/images/poseidon.webp","email":"wellmaxadvertisingmedia@gmail.com","description":"Creative advertising and digital marketing agency in Yangon providing brand strategy, visual identity, campaigns, social media, content and website design.","address":{"@type":"PostalAddress","addressLocality":"Yangon","postalCode":"11211","addressCountry":"MM"},"areaServed":[{"@type":"City","name":"Yangon"},{"@type":"Country","name":"Myanmar"}],"sameAs":["https://www.facebook.com/WellMaxGroup/","https://www.instagram.com/wellmax_agency/","https://www.tiktok.com/@wellmaxgroup"],"knowsAbout":["Brand strategy","Visual identity","Advertising campaigns","Social media marketing","Graphic design","Packaging design","Website design","Content creation"]}</script>
@@ -32,7 +32,7 @@
     <a class="brand official-brand" href="#top" aria-label="WellMax home">
       <img src="images/wellmax-brand.webp" alt="WellMax Advertising and Media" width="2048" height="692" decoding="async">
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
 <span>
 </span>
 <span>
@@ -41,7 +41,7 @@
 </span>
 <b class="sr-only">Menu</b>
 </button>
-    <nav id="site-nav" aria-label="Primary navigation">
+    <nav id="site-nav" aria-label="Primary navigation"><a href="index.html" data-home-link class="active" aria-current="page">Home</a>
       <a href="about.html">About</a>
 <a href="service.html">Services</a>
 <a href="#work">Work</a>
@@ -584,14 +584,17 @@
 (() => {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#site-nav');
+  if (toggle) toggle.dataset.navBound = 'true';
   const closeMenu = () => {
     nav?.classList.remove('open');
     document.body.classList.remove('menu-open');
     toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Open navigation');
   };
   toggle?.addEventListener('click', () => {
     const willOpen = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(willOpen));
+    toggle.setAttribute('aria-label', willOpen ? 'Close navigation' : 'Open navigation');
     nav?.classList.toggle('open', willOpen);
     document.body.classList.toggle('menu-open', willOpen);
   });
@@ -605,12 +608,14 @@
     }
   });
 
+  window.matchMedia('(min-width:901px)').addEventListener?.('change', event => { if (event.matches) closeMenu(); });
+
   let requested = false;
   const loadEnhancements = () => {
     if (requested) return;
     requested = true;
     const script = document.createElement('script');
-    script.src = 'js/modern.js?v=20260822-3';
+    script.src = 'js/modern.js?v=20261231-1';
     script.async = true;
     document.body.append(script);
   };
