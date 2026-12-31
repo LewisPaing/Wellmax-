@@ -13,3 +13,11 @@
 .install-landing .pwa-install-launcher{display:none!important}
 html.pwa-standalone{overscroll-behavior-y:none}html.pwa-standalone body{padding-top:env(safe-area-inset-top)}
 @media(prefers-reduced-motion:no-preference){.pwa-install-launcher{transition:transform .22s ease,box-shadow .22s ease}.pwa-install-sheet{animation:pwa-sheet-in .3s cubic-bezier(.2,.8,.2,1)}@keyframes pwa-sheet-in{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}}
+
+/* Keep the install launcher away from the bottom-right preference toolbar. */
+@media (max-width:600px) {
+  body:not(.install-landing) .pwa-install-launcher {
+    bottom:calc(78px + env(safe-area-inset-bottom));
+    max-width:calc(100vw - 32px);
+  }
+}

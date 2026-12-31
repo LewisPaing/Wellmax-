@@ -60,32 +60,220 @@
     }
   };
 
+  // Shared controls and page copy; each row has English, Chinese, Thai and Burmese.
+  var additionalTranslations = [
+    ["Designed to make", "以设计创造", "ออกแบบเพื่อสร้าง", "ဒီဇိုင်းဖြင့် ဖန်တီးမည်"],
+    ["difference.", "非凡影响。", "ความแตกต่าง", "ကွဲပြားမှုကို။"],
+    ["Good thinking,", "好想法，", "ไอเดียดี ๆ", "ကောင်းမွန်သော အတွေးအမြင်များ၊"],
+    ["shared.", "共同分享。", "แบ่งปันกัน", "အတူမျှဝေကြမည်။"],
+    ["Ideas that move", "推动", "ไอเดียที่ขับเคลื่อน", "ရှေ့သို့ တွန်းပို့မည့် အကြံဉာဏ်များ"],
+    ["Brands forward.", "品牌前行的创意。", "แบรนด์ให้ก้าวหน้า", "အမှတ်တံဆိပ်များအတွက်။"],
+    ["Content built to", "打造令人", "สร้างคอนเทนต์ให้", "အာရုံစိုက်စေမည့် အကြောင်းအရာ"],
+    ["stop the scroll.", "驻足的内容。", "หยุดเลื่อนดู", "ဖန်တီးခြင်း။"],
+    ["made to be noticed.", "为吸引关注而生。", "สร้างมาให้โดดเด่น", "သတိပြုမိစေရန် ဖန်တီးထားသည်။"],
+    ["Brands grow when", "品牌因", "แบรนด์เติบโตเมื่อ", "အမှတ်တံဆိပ်များ တိုးတက်လာသည်"],
+    ["ideas connect.", "创意相连而成长。", "ไอเดียเชื่อมโยงกัน", "အကြံဉာဏ်များ ပေါင်းစပ်သောအခါ။"],
+    ["Let’s build what’s", "让我们共同创造", "มาร่วมสร้าง", "အတူတကွ ဖန်တီးကြမည်"],
+    ["next.", "未来。", "สิ่งต่อไป", "အနာဂတ်ကို။"],
+    ["One project or", "单个项目或", "โปรเจกต์เดียวหรือ", "ပရောဂျက်တစ်ခု သို့မဟုတ်"],
+    ["ongoing partnership.", "长期合作。", "ความร่วมมือระยะยาว", "ရေရှည်ပူးပေါင်းဆောင်ရွက်မှု။"],
+    ["Let’s solve it", "让我们用创意", "มาร่วมแก้ปัญหา", "အတူတကွ ဖြေရှင်းကြမည်"],
+    ["creatively.", "解决问题。", "อย่างสร้างสรรค์", "ဖန်တီးမှုဖြင့်။"],
+    ["Start with a", "从一份", "เริ่มต้นด้วย", "စတင်ကြပါစို့"],
+    ["clear brief.", "清晰的项目简报开始。", "บรีฟที่ชัดเจน", "ရှင်းလင်းသည့် လုပ်ငန်းအကျဉ်းချုပ်ဖြင့်။"],
+    ["ready to", "准备好", "พร้อมที่จะ", "အဆင်သင့်ဖြစ်နေသော"],
+    ["move.", "迈步向前。", "ก้าวไปข้างหน้า", "ရှေ့သို့ တိုးတက်ရန်။"],
+    ["Turn insight into", "将洞察转化为", "เปลี่ยนข้อมูลเชิงลึกให้เป็น", "အတွေးအမြင်များကို"],
+    ["impact.", "实际影响力。", "ผลลัพธ์ที่จับต้องได้", "လက်တွေ့ရလဒ် ဖြစ်လာစေပါ။"],
+    ["App privacy", "应用隐私政策", "ความเป็นส่วนตัวของแอป", "အက်ပ် ကိုယ်ရေးလုံခြုံမှု"],
+    ["Language", "语言", "ภาษา", "ဘာသာစကား"],
+    ["Primary navigation", "主导航", "เมนูหลัก", "အဓိက လမ်းညွှန်မီနူး"],
+    ["WellMax home", "WellMax 首页", "หน้าแรก WellMax", "WellMax ပင်မစာမျက်နှာ"],
+    ["WellMax impact numbers", "WellMax 影响力数据", "ตัวเลขผลลัพธ์ของ WellMax", "WellMax ၏ အကျိုးသက်ရောက်မှု ကိန်းဂဏန်းများ"],
+    ["Selected WellMax collaborations", "WellMax 精选合作案例", "ผลงานความร่วมมือเด่นของ WellMax", "WellMax ၏ ရွေးချယ်ထားသော ပူးပေါင်းလက်ရာများ"],
+    ["WellMax on Facebook", "WellMax 的 Facebook 主页", "WellMax บน Facebook", "WellMax ၏ Facebook"],
+    ["WellMax on Instagram", "WellMax 的 Instagram 主页", "WellMax บน Instagram", "WellMax ၏ Instagram"],
+    ["WellMax on TikTok", "WellMax 的 TikTok 主页", "WellMax บน TikTok", "WellMax ၏ TikTok"],
+    ["WellMax Advertising Media. All rights reserved.", "WellMax Advertising Media。保留所有权利。", "WellMax Advertising Media สงวนลิขสิทธิ์", "WellMax Advertising Media။ မူပိုင်ခွင့်အားလုံး ရယူထားသည်။"],
+    ["Campaign focus", "营销重点", "จุดเน้นแคมเปญ", "ကမ်ပိန်း အဓိကဦးတည်ချက်"],
+    ["Campaign posters", "营销海报", "โปสเตอร์แคมเปญ", "ကမ်ပိန်း ပိုစတာများ"],
+    ["Campaign poster navigation", "营销海报导航", "เมนูโปสเตอร์แคมเปญ", "ကမ်ပိန်း ပိုစတာ လမ်းညွှန်"],
+    ["Choose a poster", "选择海报", "เลือกโปสเตอร์", "ပိုစတာ ရွေးချယ်ပါ"],
+    ["Close poster preview", "关闭海报预览", "ปิดตัวอย่างโปสเตอร์", "ပိုစတာ အစမ်းကြည့်ခြင်းကို ပိတ်ပါ"],
+    ["Next poster", "下一张海报", "โปสเตอร์ถัดไป", "နောက်ပိုစတာ"],
+    ["Previous poster", "上一张海报", "โปสเตอร์ก่อนหน้า", "ယခင်ပိုစတာ"],
+    ["Filter portfolio", "筛选作品", "กรองผลงาน", "လက်ရာများ စိစစ်ရွေးချယ်ရန်"],
+    ["Print-ready design", "可直接印刷的设计", "ดีไซน์พร้อมพิมพ์", "ပုံနှိပ်ရန် အသင့်ဖြစ်သော ဒီဇိုင်း"],
+    ["Social adaptation", "社交媒体适配", "การปรับใช้บนโซเชียล", "လူမှုကွန်ရက်အတွက် လိုက်လျောညီထွေ ပြင်ဆင်မှု"],
+    ["Social media campaign gallery", "社交媒体营销图库", "แกลเลอรีแคมเปญโซเชียล", "လူမှုကွန်ရက် ကမ်ပိန်း ပြခန်း"],
+    ["Social media campaign", "社交媒体营销", "แคมเปญโซเชียลมีเดีย", "လူမှုကွန်ရက် ကမ်ပိန်း"],
+    ["Art direction", "艺术指导", "กำกับศิลป์", "အနုပညာ လမ်းညွှန်မှု"],
+    ["Automotive social media", "汽车社交媒体营销", "โซเชียลมีเดียสำหรับยานยนต์", "မော်တော်ယာဉ် လူမှုကွန်ရက် မားကတ်တင်း"],
+    ["Bilingual communication", "双语传播", "การสื่อสารสองภาษา", "ဘာသာစကားနှစ်မျိုးဖြင့် ဆက်သွယ်မှု"],
+    ["Community", "社群", "ชุมชน", "အသိုင်းအဝိုင်း"],
+    ["Content systems", "内容体系", "ระบบคอนเทนต์", "အကြောင်းအရာ စနစ်များ"],
+    ["Corporate identity", "企业形象", "อัตลักษณ์องค์กร", "လုပ်ငန်း အမှတ်တံဆိပ်ပုံရိပ်"],
+    ["Education branding", "教育品牌建设", "การสร้างแบรนด์การศึกษา", "ပညာရေး အမှတ်တံဆိပ် တည်ဆောက်မှု"],
+    ["Food & beverage campaign", "餐饮营销", "แคมเปญอาหารและเครื่องดื่ม", "အစားအသောက်နှင့် အဖျော်ယမကာ ကမ်ပိန်း"],
+    ["Identity exploration", "品牌识别探索", "การสำรวจอัตลักษณ์", "အမှတ်တံဆိပ် ပုံရိပ် ရှာဖွေမှု"],
+    ["Integrated campaign", "整合营销", "แคมเปญแบบบูรณาการ", "ပေါင်းစပ် မားကတ်တင်း ကမ်ပိန်း"],
+    ["Promotion campaign artwork", "促销活动设计", "งานออกแบบภาพโปรโมชัน", "ပရိုမိုးရှင်း ကမ်ပိန်း ဒီဇိုင်း"],
+    ["Promotion design", "促销设计", "ดีไซน์โปรโมชัน", "ပရိုမိုးရှင်း ဒီဇိုင်း"],
+    ["Promotional strategy", "促销策略", "กลยุทธ์โปรโมชัน", "ပရိုမိုးရှင်း မဟာဗျူဟာ"],
+    ["Restaurant Campaigns", "餐厅营销", "แคมเปญร้านอาหาร", "စားသောက်ဆိုင် ကမ်ပိန်းများ"],
+    ["Strategy", "战略", "กลยุทธ์", "မဟာဗျူဟာ"],
+    ["CAMPAIGN REACH", "营销触达", "การเข้าถึงแคมเปญ", "ကမ်ပိန်း ရောက်ရှိမှု"],
+    ["MAKE NOISE", "引发关注", "สร้างกระแส", "လူသိများစေပါ"],
+    ["STRATEGY · DESIGN · DIGITAL ·", "战略 · 设计 · 数字 ·", "กลยุทธ์ · ดีไซน์ · ดิจิทัล ·", "မဟာဗျူဟာ · ဒီဇိုင်း · ဒစ်ဂျစ်တယ် ·"],
+    ["CREATE", "创造", "สร้างสรรค์", "ဖန်တီးမှု"],
+    ["IDEA", "创意", "ไอเดีย", "အကြံဉာဏ်"],
+    ["IDEAS", "创意", "ไอเดีย", "အကြံဉာဏ်များ"],
+    ["IMPACT", "影响力", "ผลลัพธ์", "အကျိုးသက်ရောက်မှု"],
+    ["BRAND MOMENTUM", "品牌增长动力", "พลังขับเคลื่อนแบรนด์", "အမှတ်တံဆိပ် တိုးတက်မှု"],
+    ["SOCIAL", "社交媒体", "โซเชียล", "လူမှုကွန်ရက်"],
+    ["HELLO!", "您好！", "สวัสดี!", "မင်္ဂလာပါ။"],
+    ["LET’S GO", "即刻出发", "เริ่มกันเลย", "စတင်ကြစို့"],
+    ["NEW BRIEF", "新项目简报", "บรีฟใหม่", "လုပ်ငန်းအကျဉ်းချုပ်အသစ်"],
+    ["✦ IDEA", "✦ 创意", "✦ ไอเดีย", "✦ အကြံဉာဏ်"],
+    ["Animated Xideju logo concepts", "Xideju 标识动画概念", "แนวคิดโลโก้เคลื่อนไหวของ Xideju", "Xideju လှုပ်ရှားပုံ လိုဂို အယူအဆများ"],
+    ["01 · Dumpling mark", "01 · 饺子标志", "01 · สัญลักษณ์เกี๊ยว", "01 · ဖက်ထုပ် အမှတ်အသား"],
+    ["02 · Character mascot", "02 · 卡通吉祥物", "02 · มาสคอตตัวละคร", "02 · ကာတွန်း ကိုယ်စားပြုသင်္ကေတ"],
+    ["03 · Brush lettering", "03 · 毛笔字体", "03 · ตัวอักษรพู่กัน", "03 · စုတ်တံ လက်ရေးစာ"],
+    ["04 · Heritage seal", "04 · 传统印章", "04 · ตราประทับดั้งเดิม", "04 · ရိုးရာ တံဆိပ်တုံး"],
+    ["05 · Circular badge", "05 · 圆形徽章", "05 · ตราวงกลม", "05 · စက်ဝိုင်း တံဆိပ်"],
+    ["06 · Store emblem", "06 · 门店徽标", "06 · ตราร้านค้า", "06 · ဆိုင် အမှတ်တံဆိပ်"],
+    ["07 · Orange signature", "07 · 橙色标识", "07 · เอกลักษณ์สีส้ม", "07 · လိမ္မော်ရောင် အမှတ်အသား"],
+    ["08 · Fresh seal", "08 · 清新印章", "08 · ตราประทับสดใหม่", "08 · လန်းဆန်းသည့် တံဆိပ်တုံး"],
+    ["09 · Bold signature", "09 · 醒目标识", "09 · เอกลักษณ์โดดเด่น", "09 · ထင်ရှားသော အမှတ်အသား"],
+    ["7 types of digital marketing commonly used by businesses", "企业常用的7种数字营销方式", "การตลาดดิจิทัล 7 รูปแบบที่ธุรกิจนิยมใช้", "လုပ်ငန်းများ အသုံးများသည့် ဒစ်ဂျစ်တယ် မားကတ်တင်း ၇ မျိုး"],
+    ["8 ways a digital agency can help your small business", "数字营销机构助力小企业的8种方式", "8 วิธีที่เอเจนซีดิจิทัลช่วยธุรกิจขนาดเล็กของคุณได้", "ဒစ်ဂျစ်တယ် အေဂျင်စီက သင့်လုပ်ငန်းငယ်ကို ကူညီနိုင်သည့် နည်းလမ်း ၈ ခု"],
+    ["Digital marketing: the ultimate beginner’s guide", "数字营销：新手全面指南", "การตลาดดิจิทัล: คู่มือฉบับสมบูรณ์สำหรับมือใหม่", "ဒစ်ဂျစ်တယ် မားကတ်တင်း - အခြေခံလေ့လာသူများအတွက် ပြည့်စုံသော လမ်းညွှန်"],
+    ["Business growth · Agency guide", "业务增长 · 机构指南", "การเติบโตของธุรกิจ · คู่มือเอเจนซี", "လုပ်ငန်း တိုးတက်မှု · အေဂျင်စီ လမ်းညွှန်"],
+    ["Digital marketing · Beginner guide", "数字营销 · 入门指南", "การตลาดดิจิทัล · คู่มือสำหรับมือใหม่", "ဒစ်ဂျစ်တယ် မားကတ်တင်း · အခြေခံ လမ်းညွှန်"],
+    ["Digital marketing · Practical guide", "数字营销 · 实用指南", "การตลาดดิจิทัล · คู่มือปฏิบัติ", "ဒစ်ဂျစ်တယ် မားကတ်တင်း · လက်တွေ့ လမ်းညွှန်"],
+    ["Positioning, naming, visual identity and brand systems built for recognition.", "通过定位、命名、视觉识别和品牌体系打造辨识度。", "การวางตำแหน่ง ตั้งชื่อ อัตลักษณ์ภาพ และระบบแบรนด์เพื่อสร้างการจดจำ", "မှတ်မိလွယ်စေရန် နေရာသတ်မှတ်မှု၊ အမည်ပေးခြင်း၊ အမြင်ဆိုင်ရာ ပုံရိပ်နှင့် အမှတ်တံဆိပ်စနစ်များ။"],
+    ["Distinctive print, campaign and packaging design that turns attention into action.", "以独特的印刷品、营销和包装设计，将关注转化为行动。", "งานออกแบบสิ่งพิมพ์ แคมเปญ และบรรจุภัณฑ์ที่โดดเด่น เปลี่ยนความสนใจเป็นการลงมือทำ", "ထူးခြားသော ပုံနှိပ်၊ ကမ်ပိန်းနှင့် ထုပ်ပိုးမှု ဒီဇိုင်းများဖြင့် စိတ်ဝင်စားမှုကို လက်တွေ့လုပ်ဆောင်မှုအဖြစ် ပြောင်းလဲပေးသည်။"],
+    ["Content, communities, paid campaigns and email journeys designed for growth.", "为增长打造内容、社群、付费营销和电子邮件营销流程。", "คอนเทนต์ ชุมชน แคมเปญแบบชำระเงิน และเส้นทางอีเมลที่ออกแบบเพื่อการเติบโต", "တိုးတက်မှုအတွက် ဖန်တီးထားသည့် အကြောင်းအရာ၊ အသိုင်းအဝိုင်း၊ အခပေး ကမ်ပိန်းနှင့် အီးမေးလ် ဆက်သွယ်မှု။"],
+    ["Responsive websites and clear copy that make every interaction feel effortless.", "响应式网站配合清晰文案，让每次互动轻松自然。", "เว็บไซต์ที่รองรับทุกหน้าจอและข้อความที่ชัดเจน ทำให้ทุกการใช้งานง่ายดาย", "တုံ့ပြန်မှုကောင်းသော ဝက်ဘ်ဆိုက်နှင့် ရှင်းလင်းသည့် စာသားများဖြင့် အသုံးပြုမှု လွယ်ကူစေသည်။"],
+    ["A vibrant promotional system designed to turn food offers into immediate visual impact across print and digital placements.", "鲜活的促销体系，让餐饮优惠在印刷及数字渠道中迅速吸引关注。", "ระบบโปรโมชันที่มีชีวิตชีวา ทำให้ข้อเสนออาหารโดดเด่นทันทีทั้งสื่อสิ่งพิมพ์และดิจิทัล", "ပုံနှိပ်နှင့် ဒစ်ဂျစ်တယ် မီဒီယာများပေါ်တွင် အစားအသောက် ကမ်းလှမ်းချက်များကို ချက်ချင်း ထင်ရှားစေမည့် အသက်ဝင်သော ပရိုမိုးရှင်းစနစ်။"],
+    ["Always-on social creative shaped for culture, conversation and the speed of the feed.", "持续创作贴合文化、对话和社交信息流节奏的内容。", "คอนเทนต์โซเชียลต่อเนื่องที่สอดคล้องกับวัฒนธรรม บทสนทนา และความเร็วของฟีด", "ယဉ်ကျေးမှု၊ အပြန်အလှန် ပြောဆိုမှုနှင့် သတင်းစီးဆင်းမှုနှုန်းတို့နှင့် ကိုက်ညီသော စဉ်ဆက်မပြတ် လူမှုကွန်ရက် ဖန်တီးမှု။"],
+    ["Food promotion designed for immediate attention and action.", "迅速吸引关注并推动行动的餐饮促销设计。", "โปรโมชันอาหารที่ออกแบบเพื่อดึงดูดความสนใจและกระตุ้นการตัดสินใจทันที", "ချက်ချင်း အာရုံစိုက်၍ တုံ့ပြန်လုပ်ဆောင်စေမည့် အစားအသောက် ပရိုမိုးရှင်း ဒီဇိုင်း။"],
+    ["Nine logo directions developed as one evolving food-and-culture identity system.", "九种标识方向组成一个不断发展的饮食文化品牌体系。", "แนวทางโลโก้เก้าแบบที่พัฒนาเป็นระบบอัตลักษณ์อาหารและวัฒนธรรมเดียวกัน", "အစားအသောက်နှင့် ယဉ်ကျေးမှု အမှတ်တံဆိပ်စနစ်တစ်ခုအဖြစ် ဖွံ့ဖြိုးလာသည့် လိုဂို လမ်းကြောင်း ကိုးမျိုး။"],
+    ["Tell us what you are building, where you need help and what success should look like.", "请告诉我们您正在打造什么、需要哪些帮助，以及您期望的成果。", "บอกเราว่าคุณกำลังสร้างอะไร ต้องการความช่วยเหลือด้านใด และความสำเร็จที่คาดหวังคืออะไร", "သင် ဖန်တီးနေသည့်အရာ၊ အကူအညီလိုအပ်သည့် နေရာနှင့် မျှော်မှန်းထားသည့် အောင်မြင်မှုတို့ကို ပြောပြပါ။"],
+    ["Explore WellMax services", "了解 WellMax 服务", "สำรวจบริการของ WellMax", "WellMax ဝန်ဆောင်မှုများကို ကြည့်ရှုပါ"],
+    ["Copy & content", "文案与内容", "ข้อความและคอนเทนต์", "စာသားနှင့် အကြောင်းအရာ"],
+    ["Website design", "网站设计", "ออกแบบเว็บไซต์", "ဝက်ဘ်ဆိုက် ဒီဇိုင်း"],
+    ["We are Yangon-based strategists, designers and digital thinkers who believe the strongest ideas are clear, brave and built to move people.", "我们是来自仰光的战略策划师、设计师与数字创意团队，相信最有力的创意清晰、大胆，并能打动人心。", "เราคือนักกลยุทธ์ นักออกแบบ และนักคิดดิจิทัลจากย่างกุ้ง เชื่อว่าไอเดียทรงพลังต้องชัดเจน กล้าหาญ และเข้าถึงผู้คน", "ကျွန်ုပ်တို့သည် ရန်ကုန်အခြေစိုက် မဟာဗျူဟာရှင်များ၊ ဒီဇိုင်နာများနှင့် ဒစ်ဂျစ်တယ် ဖန်တီးသူများဖြစ်ပြီး အကောင်းဆုံးအကြံဉာဏ်များသည် ရှင်းလင်း၊ ရဲရင့်၍ လူတို့၏စိတ်ကို ထိမိရမည်ဟု ယုံကြည်ပါသည်။"],
+    ["We ask better questions before reaching for answers.", "在寻求答案之前，我们先提出更好的问题。", "เราตั้งคำถามที่ดีก่อนมองหาคำตอบ", "အဖြေမရှာမီ ပိုကောင်းသော မေးခွန်းများကို ကျွန်ုပ်တို့ မေးမြန်းသည်။"],
+    ["We create distinctive work instead of blending into the category.", "我们创造独特作品，而不是随波逐流。", "เราสร้างผลงานที่โดดเด่นแทนการกลมกลืนไปกับตลาด", "စျေးကွက်အတွင်း ရောနှောပျောက်ကွယ်မည့်အစား ထူးခြားသော လက်ရာများကို ဖန်တီးသည်။"],
+    ["We remove noise and make every idea easy to understand.", "我们去除冗余，让每个创意易于理解。", "เราตัดสิ่งรบกวนออกเพื่อให้ทุกไอเดียเข้าใจง่าย", "မလိုအပ်သောအရာများကို ဖယ်ရှား၍ အကြံဉာဏ်တိုင်း နားလည်လွယ်စေသည်။"],
+    ["We work openly, closely and without unnecessary layers.", "我们以开放、紧密、高效的方式开展合作。", "เราทำงานอย่างเปิดเผย ใกล้ชิด และไม่มีขั้นตอนที่ไม่จำเป็น", "ပွင့်လင်းစွာ၊ ရင်းနှီးစွာနှင့် မလိုအပ်သော အဆင့်များမရှိဘဲ အလုပ်လုပ်သည်။"],
+    ["We bring brand strategy, visual identity, campaign design, social media marketing, website design and content creation into one connected creative process—from the first insight to launch.", "我们将品牌战略、视觉识别、活动设计、社交媒体营销、网站设计和内容创作整合为从洞察到发布的一体化创意流程。", "เราผสานกลยุทธ์แบรนด์ อัตลักษณ์ภาพ การออกแบบแคมเปญ การตลาดโซเชียล เว็บไซต์ และการสร้างคอนเทนต์เป็นกระบวนการเดียว ตั้งแต่ข้อมูลเชิงลึกจนถึงการเปิดตัว", "အမှတ်တံဆိပ် မဟာဗျူဟာ၊ အမြင်ဆိုင်ရာ ပုံရိပ်၊ ကမ်ပိန်း ဒီဇိုင်း၊ လူမှုကွန်ရက် မားကတ်တင်း၊ ဝက်ဘ်ဆိုက် ဒီဇိုင်းနှင့် အကြောင်းအရာဖန်တီးမှုတို့ကို အစပြုလေ့လာမှုမှ စတင်မိတ်ဆက်ချိန်ထိ တစ်ဆက်တည်း ပေါင်းစည်းဆောင်ရွက်သည်။"],
+    ["WellMax is a creative advertising and digital marketing agency in Yangon helping businesses across Myanmar build distinctive brands and stronger customer connections.", "WellMax 是一家位于仰光的创意广告和数字营销机构，帮助缅甸各地的企业打造独特品牌，建立更紧密的客户联系。", "WellMax คือเอเจนซีโฆษณาสร้างสรรค์และการตลาดดิจิทัลในย่างกุ้ง ช่วยธุรกิจทั่วเมียนมาสร้างแบรนด์ที่โดดเด่นและความสัมพันธ์กับลูกค้าที่แข็งแกร่ง", "WellMax သည် ရန်ကုန်အခြေစိုက် ဖန်တီးမှုကြော်ငြာနှင့် ဒစ်ဂျစ်တယ် မားကတ်တင်း အေဂျင်စီဖြစ်ပြီး မြန်မာနိုင်ငံတစ်ဝှမ်း လုပ်ငန်းများကို ထူးခြားသော အမှတ်တံဆိပ်များနှင့် ဖောက်သည်ဆက်ဆံရေး ပိုမိုအားကောင်းလာစေရန် ကူညီပေးသည်။"],
+    ["A focused engagement for one clear creative challenge.", "针对一个明确创意挑战的专项合作。", "การร่วมงานที่มุ่งเน้นโจทย์สร้างสรรค์ที่ชัดเจนหนึ่งเรื่อง", "ရှင်းလင်းသော ဖန်တီးမှု စိန်ခေါ်မှုတစ်ခုအတွက် အာရုံစိုက် ပူးပေါင်းဆောင်ရွက်မှု။"],
+    ["Connected creative and media designed around measurable goals.", "围绕可衡量目标设计的创意与媒体整合方案。", "งานสร้างสรรค์และสื่อที่เชื่อมโยงกันโดยยึดเป้าหมายที่วัดผลได้", "တိုင်းတာနိုင်သော ရည်မှန်းချက်များကို ဗဟိုပြုသော ဖန်တီးမှုနှင့် မီဒီယာ ပေါင်းစပ်မှု။"],
+    ["Continuous creative support that works like part of your team.", "像您团队的一员一样提供持续创意支持。", "การสนับสนุนงานสร้างสรรค์อย่างต่อเนื่องเสมือนเป็นส่วนหนึ่งของทีมคุณ", "သင့်အဖွဲ့၏ အစိတ်အပိုင်းတစ်ခုကဲ့သို့ စဉ်ဆက်မပြတ် ဖန်တီးမှု ပံ့ပိုးပေးခြင်း။"],
+    ["End-to-end strategy and execution for a defined launch.", "为明确的发布目标提供端到端战略和执行。", "กลยุทธ์และการดำเนินงานครบวงจรสำหรับการเปิดตัวที่กำหนดไว้", "သတ်မှတ်ထားသော မိတ်ဆက်မှုအတွက် အစမှအဆုံး မဟာဗျူဟာနှင့် အကောင်အထည်ဖော်မှု။"],
+    ["One Yangon-based team for brand strategy, creative design, social media marketing, content, paid campaigns and digital growth across Myanmar.", "一支仰光团队，为缅甸各地提供品牌战略、创意设计、社交媒体营销、内容、付费营销和数字增长服务。", "ทีมเดียวจากย่างกุ้ง ครอบคลุมกลยุทธ์แบรนด์ งานออกแบบ การตลาดโซเชียล คอนเทนต์ แคมเปญแบบชำระเงิน และการเติบโตทางดิจิทัลทั่วเมียนมา", "မြန်မာနိုင်ငံတစ်ဝှမ်း အမှတ်တံဆိပ် မဟာဗျူဟာ၊ ဖန်တီးမှု ဒီဇိုင်း၊ လူမှုကွန်ရက် မားကတ်တင်း၊ အကြောင်းအရာ၊ အခပေး ကမ်ပိန်းနှင့် ဒစ်ဂျစ်တယ် တိုးတက်မှုတို့အတွက် ရန်ကုန်အခြေစိုက် အဖွဲ့တစ်ဖွဲ့။"],
+    ["Brand strategy & identity", "品牌战略与识别", "กลยุทธ์และอัตลักษณ์แบรนด์", "အမှတ်တံဆိပ် မဟာဗျူဟာနှင့် ပုံရိပ်"],
+    ["Graphic & packaging design", "平面与包装设计", "กราฟิกและบรรจุภัณฑ์", "ဂရပ်ဖစ်နှင့် ထုပ်ပိုးမှု ဒီဇိုင်း"],
+    ["Paid media & email", "付费媒体与电子邮件", "สื่อแบบชำระเงินและอีเมล", "အခပေး မီဒီယာနှင့် အီးမေးလ်"],
+    ["Social media marketing", "社交媒体营销", "การตลาดโซเชียลมีเดีย", "လူမှုကွန်ရက် မားကတ်တင်း"],
+    ["Under US$1,000", "低于 1,000 美元", "ต่ำกว่า US$1,000", "US$1,000 အောက်"],
+    ["Share the essentials and we will continue the conversation by email.", "请提供基本信息，我们将通过电子邮件继续沟通。", "แชร์ข้อมูลสำคัญ แล้วเราจะติดต่อพูดคุยต่อทางอีเมล", "အခြေခံ အချက်အလက်များကို မျှဝေပေးပါ၊ အီးမေးလ်မှတစ်ဆင့် ဆက်လက် ဆွေးနွေးပါမည်။"],
+    ["Submitting opens your email app with the brief prepared. Your information is not stored on this website.", "提交后将打开您的电子邮件应用，并自动填入项目简报。您的信息不会保存在本网站。", "เมื่อส่งแล้ว แอปอีเมลของคุณจะเปิดขึ้นพร้อมบรีฟที่เตรียมไว้ ข้อมูลของคุณจะไม่ถูกจัดเก็บบนเว็บไซต์นี้", "ပေးပို့သောအခါ ပြင်ဆင်ထားသည့် လုပ်ငန်းအကျဉ်းချုပ်နှင့်အတူ သင့်အီးမေးလ်အက်ပ် ဖွင့်လာမည်။ သင့်အချက်အလက်များကို ဤဝက်ဘ်ဆိုက်တွင် မသိမ်းဆည်းပါ။"],
+    ["Tell our Yangon creative team where you want your brand to go. We work with businesses in Myanmar and international partners to find the right way forward.", "告诉我们您希望品牌走向何方。我们的仰光创意团队与缅甸企业及国际合作伙伴共同寻找合适的发展方向。", "บอกทีมสร้างสรรค์ของเราในย่างกุ้งว่าอยากให้แบรนด์ก้าวไปทางไหน เราร่วมงานกับธุรกิจในเมียนมาและพันธมิตรต่างประเทศเพื่อค้นหาเส้นทางที่เหมาะสม", "သင့်အမှတ်တံဆိပ်ကို မည်သည့်ဘက်သို့ ဦးတည်စေလိုကြောင်း ရန်ကုန်အခြေစိုက် ဖန်တီးမှုအဖွဲ့အား ပြောပြပါ။ မြန်မာနိုင်ငံရှိ လုပ်ငန်းများနှင့် နိုင်ငံတကာ မိတ်ဖက်များကို သင့်တော်သော ရှေ့ဆက်မည့် လမ်းကြောင်း ရှာဖွေရာတွင် ကူညီပါသည်။"],
+    ["What are you building, what do you need and when would you like to launch?", "您正在打造什么、需要什么帮助，以及希望何时发布？", "คุณกำลังสร้างอะไร ต้องการอะไร และอยากเปิดตัวเมื่อใด", "သင် ဘာကို ဖန်တီးနေပါသလဲ၊ ဘာလိုအပ်ပါသလဲ၊ ဘယ်အချိန်တွင် မိတ်ဆက်လိုပါသလဲ။"],
+    ["CAMPAIGN FOCUS", "营销重点", "จุดเน้นแคมเปญ", "ကမ်ပိန်း အဓိကဦးတည်ချက်"],
+    ["Creative", "创意", "งานสร้างสรรค์", "ဖန်တီးမှု"],
+    ["Strategy + design", "战略 + 设计", "กลยุทธ์ + ดีไซน์", "မဟာဗျူဟာ + ဒီဇိုင်း"],
+    ["Copy enquiry", "复制咨询内容", "คัดลอกข้อความสอบถาม", "စုံစမ်းမေးမြန်းချက် ကူးယူရန်"],
+    ["Open email draft", "打开电子邮件草稿", "เปิดอีเมลฉบับร่าง", "အီးမေးလ် မူကြမ်းဖွင့်ရန်"],
+    ["Open your email app with the enquiry prepared, or copy it to send yourself. Nothing is sent automatically.", "打开您的电子邮件应用并填入咨询内容，或复制内容后自行发送。不会自动发送任何信息。", "เปิดแอปอีเมลพร้อมข้อความสอบถามที่เตรียมไว้ หรือคัดลอกเพื่อส่งเอง ระบบจะไม่ส่งอะไรโดยอัตโนมัติ", "ပြင်ဆင်ထားသော စုံစမ်းမေးမြန်းချက်နှင့်အတူ အီးမေးလ်အက်ပ်ကို ဖွင့်ပါ၊ သို့မဟုတ် ကိုယ်တိုင်ပေးပို့ရန် ကူးယူပါ။ မည်သည့်အရာမျှ အလိုအလျောက် ပေးပို့မည်မဟုတ်ပါ။"],
+    ["Enquiry copied. Paste it into an email to WellMax.", "已复制咨询内容。请粘贴到发送给 WellMax 的电子邮件中。", "คัดลอกข้อความสอบถามแล้ว วางลงในอีเมลถึง WellMax", "စုံစမ်းမေးမြန်းချက်ကို ကူးယူပြီးပါပြီ။ WellMax သို့ ပေးပို့မည့် အီးမေးလ်ထဲတွင် ထည့်ပါ။"],
+    ["Copy the prepared enquiry below and email it to WellMax.", "复制下方已准备好的咨询内容，并通过电子邮件发送给 WellMax。", "คัดลอกข้อความสอบถามที่เตรียมไว้ด้านล่างและส่งอีเมลถึง WellMax", "အောက်ရှိ ပြင်ဆင်ထားသော စုံစမ်းမေးမြန်းချက်ကို ကူးယူ၍ WellMax သို့ အီးမေးလ်ပေးပို့ပါ။"],
+    ["Prepared enquiry", "已准备的咨询内容", "ข้อความสอบถามที่เตรียมไว้", "ပြင်ဆင်ထားသော စုံစမ်းမေးမြန်းချက်"],
+    ["Please email WellMax directly if this form is unavailable.", "如果无法使用此表单，请直接发送电子邮件给 WellMax。", "หากไม่สามารถใช้แบบฟอร์มนี้ได้ โปรดส่งอีเมลถึง WellMax โดยตรง", "ဤဖောင်ကို အသုံးမပြုနိုင်ပါက WellMax သို့ တိုက်ရိုက် အီးမေးလ်ပေးပို့ပါ။"],
+    ["How to Build a Brand Strategy People Remember", "如何构建令人难忘的品牌战略", "วิธีสร้างกลยุทธ์แบรนด์ที่ผู้คนจดจำ", "လူများ မှတ်မိနေမည့် အမှတ်တံဆိပ် မဟာဗျူဟာ တည်ဆောက်နည်း"],
+    ["Packaging Design That Wins Attention and Trust", "赢得关注与信任的包装设计", "ดีไซน์บรรจุภัณฑ์ที่ดึงดูดความสนใจและสร้างความไว้วางใจ", "စိတ်ဝင်စားမှုနှင့် ယုံကြည်မှု ရရှိစေမည့် ထုပ်ပိုးမှု ဒီဇိုင်း"],
+    ["Build a Social Media System, Not Just a Feed", "构建社交媒体体系，而不只是发布内容", "สร้างระบบโซเชียลมีเดีย ไม่ใช่แค่ฟีด", "ဖိဒ်တစ်ခုတည်းမဟုတ်ဘဲ လူမှုကွန်ရက်စနစ်ကို တည်ဆောက်ပါ။"],
+    ["What Makes a Business Website Actually Work?", "什么让企业网站真正发挥作用？", "อะไรทำให้เว็บไซต์ธุรกิจใช้งานได้ผลจริง?", "လုပ်ငန်း ဝက်ဘ်ဆိုက် တစ်ခု အမှန်တကယ် ထိရောက်စေသည့်အရာက ဘာလဲ။"],
+    ["Paid Media and Email: A Smarter Growth Loop", "付费媒体与电子邮件：更智能的增长循环", "สื่อแบบชำระเงินและอีเมล: วงจรการเติบโตที่ชาญฉลาดกว่า", "အခပေး မီဒီယာနှင့် အီးမေးလ် - ပိုမိုထိရောက်သော တိုးတက်မှု စက်ဝန်း"],
+    ["Find a Brand Voice That Sounds Like You", "找到属于您的品牌语调", "ค้นหาเสียงแบรนด์ที่สะท้อนตัวตนของคุณ", "သင့်ကိုယ်ပိုင်လက္ခဏာကို ဖော်ပြသည့် အမှတ်တံဆိပ် ပြောဟန်ကို ရှာဖွေပါ။"],
+    ["Strategy · 8 min", "战略 · 8 分钟", "กลยุทธ์ · 8 นาที", "မဟာဗျူဟာ · ၈ မိနစ်"],
+    ["Design · 7 min", "设计 · 7 分钟", "ดีไซน์ · 7 นาที", "ဒီဇိုင်း · ၇ မိနစ်"],
+    ["Social · 9 min", "社交媒体 · 9 分钟", "โซเชียล · 9 นาที", "လူမှုကွန်ရက် · ၉ မိနစ်"],
+    ["Digital · 10 min", "数字 · 10 分钟", "ดิจิทัล · 10 นาที", "ဒစ်ဂျစ်တယ် · ၁၀ မိနစ်"],
+    ["Performance · 8 min", "效果营销 · 8 分钟", "ประสิทธิภาพ · 8 นาที", "ရလဒ် · ၈ မိနစ်"],
+    ["Content · 7 min", "内容 · 7 分钟", "คอนเทนต์ · 7 นาที", "အကြောင်းအရာ · ၇ မိနစ်"],
+    ["A practical framework for positioning, purpose and identity that keeps every brand decision connected.", "以定位、使命和识别为核心的实用框架，让每项品牌决策环环相扣。", "กรอบการทำงานด้านตำแหน่ง จุดประสงค์ และอัตลักษณ์ที่เชื่อมโยงทุกการตัดสินใจของแบรนด์", "အမှတ်တံဆိပ် ဆုံးဖြတ်ချက်တိုင်း ချိတ်ဆက်နေစေမည့် နေရာသတ်မှတ်မှု၊ ရည်ရွယ်ချက်နှင့် ပုံရိပ်ဆိုင်ရာ လက်တွေ့ မူဘောင်။"],
+    ["Build a practical voice system that makes every headline, caption and campaign feel unmistakably yours.", "建立实用的品牌语调体系，让每个标题、文案和营销活动都具有独特的品牌辨识度。", "สร้างระบบเสียงแบรนด์ที่ใช้งานได้จริง ทำให้ทุกพาดหัว แคปชัน และแคมเปญสะท้อนตัวตนของคุณ", "ခေါင်းစဉ်၊ စာတန်းနှင့် ကမ်ပိန်းတိုင်း သင့်ကိုယ်ပိုင်ဟန်ဖြစ်စေရန် လက်တွေ့ အသုံးချနိုင်သော ပြောဟန် စနစ်ကို တည်ဆောက်ပါ။"],
+    ["Connect targeting, creative, landing pages and follow-up to turn paid reach into lasting relationships.", "连接目标受众定位、创意、落地页和后续沟通，将付费触达转化为长期关系。", "เชื่อมโยงการกำหนดกลุ่มเป้าหมาย งานสร้างสรรค์ หน้าแลนดิ้งเพจ และการติดตามผล เพื่อเปลี่ยนการเข้าถึงแบบชำระเงินเป็นความสัมพันธ์ระยะยาว", "ပစ်မှတ် သတ်မှတ်မှု၊ ဖန်တီးမှု၊ ဆင်းသက်စာမျက်နှာနှင့် နောက်ဆက်တွဲ ဆက်သွယ်မှုတို့ကို ချိတ်ဆက်၍ အခပေး ရောက်ရှိမှုကို ရေရှည် ဆက်ဆံရေးအဖြစ် ပြောင်းလဲပါ။"],
+    ["Create a channel strategy that balances attention, consistency, community and measurable growth.", "制定兼顾关注度、一致性、社群和可衡量增长的渠道战略。", "สร้างกลยุทธ์ช่องทางที่สมดุลระหว่างความสนใจ ความสม่ำเสมอ ชุมชน และการเติบโตที่วัดผลได้", "အာရုံစိုက်မှု၊ တစ်သမတ်တည်း ဖြစ်မှု၊ အသိုင်းအဝိုင်းနှင့် တိုင်းတာနိုင်သော တိုးတက်မှုတို့ကို ဟန်ချက်ညီစေသည့် လမ်းကြောင်း မဟာဗျူဟာ ဖန်တီးပါ။"],
+    ["How hierarchy, structure and brand storytelling turn packaging into a powerful sales tool.", "视觉层级、结构与品牌叙事如何让包装成为强大的销售工具。", "ลำดับชั้น โครงสร้าง และการเล่าเรื่องแบรนด์ เปลี่ยนบรรจุภัณฑ์ให้เป็นเครื่องมือขายที่ทรงพลังได้อย่างไร", "အဆင့်ဆင့် စီစဉ်ပုံ၊ ဖွဲ့စည်းပုံနှင့် အမှတ်တံဆိပ် ဇာတ်ကြောင်းတို့က ထုပ်ပိုးမှုကို အစွမ်းထက် အရောင်းကိရိယာ ဖြစ်စေပုံ။"],
+    ["The essential principles behind clear, responsive websites that earn trust and create action.", "清晰、响应式网站赢得信任并推动行动的核心原则。", "หลักการสำคัญของเว็บไซต์ที่ชัดเจน รองรับทุกหน้าจอ สร้างความไว้วางใจและกระตุ้นการลงมือทำ", "ယုံကြည်မှုရရှိ၍ လက်တွေ့လုပ်ဆောင်စေမည့် ရှင်းလင်းပြီး တုံ့ပြန်မှုကောင်းသော ဝက်ဘ်ဆိုက်များ၏ အခြေခံမူများ။"],
+    ["Practical thinking across strategy, design, digital marketing and content—written in Yangon for ambitious teams in Myanmar and beyond.", "涵盖战略、设计、数字营销与内容的实用洞察，在仰光撰写，献给缅甸及海外锐意进取的团队。", "แนวคิดเชิงปฏิบัติด้านกลยุทธ์ ดีไซน์ การตลาดดิจิทัล และคอนเทนต์ เขียนจากย่างกุ้งเพื่อทีมที่มีความมุ่งมั่นในเมียนมาและที่อื่น ๆ", "မဟာဗျူဟာ၊ ဒီဇိုင်း၊ ဒစ်ဂျစ်တယ် မားကတ်တင်းနှင့် အကြောင်းအရာဆိုင်ရာ လက်တွေ့ အတွေးအမြင်များကို ရန်ကုန်မှ ရေးသားပြီး မြန်မာနှင့် နိုင်ငံတကာရှိ ရည်မှန်းချက်ကြီးမားသည့် အဖွဲ့များအတွက် ရည်ရွယ်ပါသည်။"],
+    ["01 · Challenge", "01 · 挑战", "01 · ความท้าทาย", "01 · စိန်ခေါ်မှု"],
+    ["02 · Approach", "02 · 解决思路", "02 · แนวทาง", "02 · ချဉ်းကပ်နည်း"],
+    ["03 · Deliverables", "03 · 交付成果", "03 · สิ่งส่งมอบ", "03 · ပေးအပ်သည့် ရလဒ်များ"],
+    ["A connected creative system", "一体化创意体系", "ระบบสร้างสรรค์ที่เชื่อมโยงกัน", "ပေါင်းစပ်ထားသည့် ဖန်တီးမှုစနစ်"],
+    ["Explore more", "探索更多", "สำรวจเพิ่มเติม", "နောက်ထပ် ကြည့်ရှုရန်"],
+    ["Have a similar challenge?", "面临类似挑战？", "มีความท้าทายคล้ายกันไหม?", "အလားတူ စိန်ခေါ်မှု ရှိပါသလား။"],
+    ["How WellMax shaped the solution", "WellMax 如何构建解决方案", "WellMax วางแนวทางแก้ไขอย่างไร", "WellMax က ဖြေရှင်းနည်းကို ဖန်တီးပုံ"],
+    ["Let’s build the next", "让我们共同打造下一个", "มาร่วมสร้าง", "အတူတကွ ဖန်တီးကြပါစို့"],
+    ["brand story.", "品牌故事。", "เรื่องราวแบรนด์บทต่อไป", "နောက်လာမည့် အမှတ်တံဆိပ် ဇာတ်ကြောင်းကို။"],
+    ["Start a similar project", "启动类似项目", "เริ่มโปรเจกต์ที่คล้ายกัน", "အလားတူ ပရောဂျက် စတင်ရန်"],
+    ["Tell us about your project", "告诉我们您的项目需求", "บอกเราเกี่ยวกับโปรเจกต์ของคุณ", "သင့်ပရောဂျက် အကြောင်း ပြောပြပါ။"],
+    ["What the work needed to solve", "项目需要解决的问题", "โจทย์ที่งานนี้ต้องแก้", "လက်ရာက ဖြေရှင်းရန် လိုအပ်သည့်အရာ"],
+    ["Selected work", "精选作品", "ผลงานที่คัดสรร", "ရွေးချယ်ထားသော လက်ရာများ"],
+    ["Practical checklist", "实用检查清单", "รายการตรวจสอบเพื่อการใช้งานจริง", "လက်တွေ့ စစ်ဆေးရန် စာရင်း"],
+    ["Ready to put the thinking into practice?", "准备好将想法付诸实践了吗？", "พร้อมนำแนวคิดไปใช้จริงแล้วหรือยัง?", "အတွေးအမြင်များကို လက်တွေ့ အသုံးချရန် အဆင်သင့် ဖြစ်ပြီလား။"],
+    ["Advertising & Media", "广告与媒体", "โฆษณาและสื่อ", "ကြော်ငြာနှင့် မီဒီယာ"]
+  ];
+  additionalTranslations.forEach(function (row) {
+    ['zh', 'th', 'my'].forEach(function (language, index) {
+      dictionaries[language][row[0]] = row[index + 1];
+    });
+  });
+
   var originalText = new WeakMap();
+  var lastText = new WeakMap();
   var originalAttributes = new WeakMap();
 
   function normalized(value) {
-    return value.replace(/\s+/g, ' ').trim().replace(/\s*[↗↓↑]$/, '').trim();
+    return value.replace(/\s+/g, ' ').trim().replace(/^[←→↗↓↑]\s*|\s*[←→↗↓↑]$/g, '').trim();
   }
 
   function translated(value, language) {
     if (language === 'en') return value;
     var clean = normalized(value);
-    var suffixMatch = value.match(/\s*([↗↓↑])\s*$/);
-    var result = dictionaries[language][clean];
-    return result ? result + (suffixMatch ? ' ' + suffixMatch[1] : '') : value;
+    var prefixMatch = value.match(/^\s*([←→↗↓↑])\s*/);
+    var suffixMatch = value.match(/\s*([←→↗↓↑])\s*$/);
+    var dictionary = dictionaries[language];
+    if (!Object.prototype.hasOwnProperty.call(dictionary, clean)) return value;
+    return (prefixMatch ? prefixMatch[1] + ' ' : '') + dictionary[clean] + (suffixMatch ? ' ' + suffixMatch[1] : '');
   }
 
   function translateNode(node, language) {
-    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+    if (!originalText.has(node) || node.nodeValue !== lastText.get(node)) originalText.set(node, node.nodeValue);
     var source = originalText.get(node);
     if (!source || !source.trim()) return;
     var leading = source.match(/^\s*/)[0];
     var trailing = source.match(/\s*$/)[0];
-    node.nodeValue = leading + translated(source.trim(), language) + trailing;
+    var value = translated(source.trim(), language);
+    // The English article in this deliberately split heading is absent in all three translations.
+    var next = node.nextSibling;
+    if (language !== 'en' && source.trim() === 'a' && node.parentElement.tagName === 'H2' && next && next.tagName === 'EM') {
+      var nextText = next.firstChild;
+      if (nextText && (originalText.get(nextText) || nextText.nodeValue).trim() === 'difference.') value = '';
+    }
+    var output = leading + value + trailing;
+    lastText.set(node, output);
+    if (node.nodeValue !== output) node.nodeValue = output;
   }
 
   function translateElement(element, language) {
-    ['placeholder', 'aria-label', 'title'].forEach(function (attribute) {
+    ['placeholder', 'aria-label', 'title', 'alt'].forEach(function (attribute) {
       if (!element.hasAttribute(attribute)) return;
       var saved = originalAttributes.get(element) || {};
       var dynamicLabel = element.dataset.i18nLabel;
@@ -104,15 +292,15 @@
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         var parent = node.parentElement;
-        if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|CODE|PRE)$/.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
-        if (parent.closest('.language-select-wrap')) return NodeFilter.FILTER_REJECT;
+        if (!parent || parent.closest('script,style,noscript,code,pre,svg')) return NodeFilter.FILTER_REJECT;
+        if (parent.closest('.language-select-wrap option')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
     var nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function (node) { translateNode(node, language); });
-    document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function (element) { translateElement(element, language); });
+    document.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (element) { translateElement(element, language); });
 
     var select = document.querySelector('.language-select');
     if (select) select.value = language;

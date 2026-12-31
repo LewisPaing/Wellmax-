@@ -648,3 +648,47 @@ html[data-theme="dark"] .theme-toggle__moon {
     transition: none !important;
   }
 }
+
+/* Keep decorative contrast independent of foreground theme variables. */
+.hero .card-reach {
+  color: #211230;
+  background: #fff;
+  padding: 12px;
+}
+.hero .card-reach b { font-size: clamp(15px, 2vw, 21px); line-height: 1.15; margin: 3px 0; }
+.hero .card-reach i { color: #6933b1; font-size: 10px; }
+.hero .card-chart i { background: #291638; }
+html[data-theme="light"] .hero .hero-foot > div { color: #211230; font-weight: 600; }
+html[data-theme="dark"] .hero .hero-foot > div { color: #f8f4ff; }
+html[data-theme="dark"] .marquee span,
+html[data-theme="dark"] .marquee i { color: #160d21; }
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #9c6cff;
+  outline-offset: 4px;
+}
+.project-form .form-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.project-form .form-actions .button { max-width:100%; white-space:normal; }
+.project-form .button.secondary { border:1px solid #8751d3; background:transparent; color:#6632ad; }
+html[data-theme="dark"] .project-form .button.secondary { color:#d9c2ff; border-color:#b993ff; }
+.project-form button:disabled { opacity:.5; cursor:not-allowed; }
+.project-form .form-note { margin:0; }
+.project-form [hidden] { display:none !important; }
+.project-form > * { min-width:0; }
+.project-form #enquiry-text { overflow-wrap:anywhere; }
+.site-header .menu-toggle { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
+html { scroll-padding-top:100px; scroll-padding-bottom:90px; }
+html[data-theme] body > footer { padding-bottom: max(92px, calc(84px + env(safe-area-inset-bottom))); }
+@media (max-width:600px) {
+  .hero .hero-foot { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 18px; }
+  .hero .hero-foot > span { grid-column:1/-1; margin:0; }
+  .hero .hero-foot > div { overflow-wrap:anywhere; }
+  .preference-dock { max-width:calc(100vw - 24px); }
+  .project-form .form-actions { display:grid; grid-template-columns:minmax(0,1fr); }
+  .project-form .form-actions .button { width:100%; }
+  html { scroll-padding-bottom:145px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto !important; }
+  .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+}
