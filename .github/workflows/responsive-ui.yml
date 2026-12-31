@@ -1,0 +1,25 @@
+name: Responsive UI checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["**.html", "css/**", "js/**", "portal/**", "scripts/check-responsive-ui.js", ".github/workflows/responsive-ui.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser test client
+        run: npm install --no-audit --no-fund --ignore-scripts --prefix "$RUNNER_TEMP/wellmax-ui" playwright-core@1.62.1
+      - name: Check responsive pages in preinstalled Chrome
+        env:
+          NODE_PATH: ${{ runner.temp }}/wellmax-ui/node_modules
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          node scripts/check-responsive-ui.js

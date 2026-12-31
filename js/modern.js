@@ -7,9 +7,11 @@ if(toggle&&nav&&!toggle.dataset.navBound){
     toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
     nav.classList.toggle('open',open);
     document.body.classList.toggle('menu-open',open);
+    document.querySelectorAll('main,footer,body.legacy-article-page>section').forEach(el=>{el.inert=open;});
   };
   toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
   nav.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',event=>{if(toggle.getAttribute('aria-expanded')==='true'&&!nav.contains(event.target)&&!toggle.contains(event.target))setOpen(false);});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
   const desktop=window.matchMedia('(min-width:901px)');
   desktop.addEventListener?.('change',event=>{if(event.matches)setOpen(false);});
