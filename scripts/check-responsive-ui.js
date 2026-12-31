@@ -76,12 +76,6 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
       if(await button.getAttribute('aria-expanded')!=='false')fail(page,v.width,'Portal menu does not close');
      }
      if(page==='index.html'){
-      const cards=p.locator('#insights .article-grid>a');
-      await p.locator('#insights').scrollIntoViewIfNeeded();
-      for(const card of await cards.all()){await card.scrollIntoViewIfNeeded();await card.locator('img').evaluate(img=>img.decode());}
-      const photos=await cards.evaluateAll(els=>els.map(el=>({href:el.getAttribute('href'),src:el.querySelector('img').getAttribute('src'),width:el.querySelector('img').naturalWidth,ratio:el.querySelector('img').getBoundingClientRect().width/el.querySelector('img').getBoundingClientRect().height})));
-      if(photos.length!==3||photos.some((photo,i)=>photo.href!=='blog'+(i+1)+'.html'||!photo.src.includes('/editorial-')||photo.width<1560||Math.abs(photo.ratio-1.2)>.05))fail(page,v.width,'Editorial card photo/link mismatch '+JSON.stringify(photos));
-      if(v.width===1440){await p.locator('#insights .article-grid').scrollIntoViewIfNeeded();await p.waitForTimeout(350);const preview=await p.locator('#insights .article-grid').screenshot({type:'jpeg',quality:60});console.log('EDITORIAL-PREVIEW',preview.toString('base64'));}
       const gallery=p.locator('.compact-poster-gallery'),next=p.locator('.poster-gallery-next'),prev=p.locator('.poster-gallery-prev');
       await p.locator('#campaign-posters').scrollIntoViewIfNeeded();
       await gallery.scrollIntoViewIfNeeded();
@@ -108,6 +102,13 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
       if(await dialog.isVisible())fail(page,v.width,'Poster preview did not close');
       if(v.width===1440||v.width===390&&!v.scheme){const preview=await gallery.screenshot({type:'jpeg',quality:60});console.log('GALLERY-PREVIEW',v.width,preview.toString('base64'));}
       console.log('GALLERY-CHECK',v.width,JSON.stringify(initial));
+      const cards=p.locator('#insights .article-grid>a');
+      await p.waitForFunction(()=>[...document.querySelectorAll('#insights .article-grid img')].every(img=>img.complete&&img.naturalWidth>=1560),null,{timeout:10000});
+      await p.locator('#insights .article-grid').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      await p.waitForTimeout(300);
+      const photos=await cards.evaluateAll(els=>els.map(el=>({href:el.getAttribute('href'),src:el.querySelector('img').getAttribute('src'),width:el.querySelector('img').naturalWidth,ratio:el.querySelector('img').getBoundingClientRect().width/el.querySelector('img').getBoundingClientRect().height})));
+      if(photos.length!==3||photos.some((photo,i)=>photo.href!=='blog'+(i+1)+'.html'||!photo.src.includes('/editorial-')||photo.width<1560||Math.abs(photo.ratio-1.2)>.05))fail(page,v.width,'Editorial card photo/link mismatch '+JSON.stringify(photos));
+      if(v.width===1440){await p.waitForTimeout(350);const preview=await p.locator('#insights .article-grid').screenshot({type:'jpeg',quality:60});console.log('EDITORIAL-PREVIEW',preview.toString('base64'));}
       await p.evaluate(()=>window.scrollTo(0,0));
      }
      // Verify the actual computed section spacing and aligned gutters, not only overflow.
