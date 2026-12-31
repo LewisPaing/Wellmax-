@@ -197,3 +197,9 @@ html[data-theme="dark"] .mobile-menu span { background:currentColor; }
 
 html[data-theme="dark"] .portal-login-page .login-card>.eyebrow { color:var(--glass-accent-strong); }
 .portal-login-page .portal-logo img { filter:brightness(1.35) drop-shadow(0 10px 24px #753de933); }
+
+/* Match the compact public navigation on wider client workspaces. */
+@media(min-width:981px) {
+  .dashboard-header { padding-block:10px;gap:28px; }
+  .dashboard-header .dashboard-nav a { min-height:36px;font-size:.82rem;padding:8px 13px; }
+}
