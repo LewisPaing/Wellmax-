@@ -78,10 +78,10 @@ function fail(page,width,issue){failures.push({page,width,issue});console.log('F
      if(page==='index.html'){
       const cards=p.locator('#insights .article-grid>a');
       await p.locator('#insights').scrollIntoViewIfNeeded();
-      await p.waitForFunction(()=>[...document.querySelectorAll('#insights .article-grid img')].every(img=>img.complete&&img.naturalWidth>=1560),null,{timeout:8000});
-      const photos=await cards.evaluateAll(els=>els.map(el=>({href:el.getAttribute('href'),src:el.querySelector('img').getAttribute('src'),width:el.querySelector('img').naturalWidth})));
-      if(photos.length!==3||photos.some((photo,i)=>photo.href!=='blog'+(i+1)+'.html'||!photo.src.includes('/editorial-')||photo.width<1560))fail(page,v.width,'Editorial card photo/link mismatch '+JSON.stringify(photos));
-      if(v.width===1440){const preview=await p.locator('#insights .article-grid').screenshot({type:'jpeg',quality:60});console.log('EDITORIAL-PREVIEW',preview.toString('base64'));}
+      for(const card of await cards.all()){await card.scrollIntoViewIfNeeded();await card.locator('img').evaluate(img=>img.decode());}
+      const photos=await cards.evaluateAll(els=>els.map(el=>({href:el.getAttribute('href'),src:el.querySelector('img').getAttribute('src'),width:el.querySelector('img').naturalWidth,ratio:el.querySelector('img').getBoundingClientRect().width/el.querySelector('img').getBoundingClientRect().height})));
+      if(photos.length!==3||photos.some((photo,i)=>photo.href!=='blog'+(i+1)+'.html'||!photo.src.includes('/editorial-')||photo.width<1560||Math.abs(photo.ratio-1.2)>.05))fail(page,v.width,'Editorial card photo/link mismatch '+JSON.stringify(photos));
+      if(v.width===1440){await p.locator('#insights .article-grid').scrollIntoViewIfNeeded();await p.waitForTimeout(350);const preview=await p.locator('#insights .article-grid').screenshot({type:'jpeg',quality:60});console.log('EDITORIAL-PREVIEW',preview.toString('base64'));}
       const gallery=p.locator('.compact-poster-gallery'),next=p.locator('.poster-gallery-next'),prev=p.locator('.poster-gallery-prev');
       await p.locator('#campaign-posters').scrollIntoViewIfNeeded();
       await gallery.scrollIntoViewIfNeeded();
